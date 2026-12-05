@@ -521,3 +521,19 @@ html.smooth{scroll-behavior:auto!important}
   .foot-big{font-size:2.3rem;margin:1.6rem 0 .4rem}
   .wa-float{right:14px;bottom:14px}
 }
+
+/* ---------- Kontak di HP: tidak melebar keluar layar, rata tengah ---------- */
+.contact-grid>*,.info-col>*{min-width:0}
+.hours li b{white-space:normal;text-align:right}
+@media (max-width:1020px){
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .info-card{flex-direction:column;align-items:center;text-align:center;gap:12px}
+  .info-card>div{width:100%}
+  .info-card .hours li{text-align:left}
+  .info-card .socials{justify-content:center}
+  .form-card{text-align:center}
+  .form-card form,.form-card label{text-align:left}
+  .form-card h2{font-size:1.5rem}
+}
