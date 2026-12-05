@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Buah Hati Center</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+<script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+<div id="root"><p style="padding:2rem;font-family:sans-serif">Memuat panel admin…</p></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="picker" hidden>
+  <div class="modal-box">
+    <header><h3>Pilih gambar</h3><button type="button" class="x" data-close aria-label="Tutup">✕</button></header>
+    <div class="picker-up">
+      <label class="btn sm">Unggah gambar baru<input type="file" id="picker-file" accept="image/*" hidden multiple></label>
+      <small>JPG, PNG, WebP, GIF, SVG. Otomatis dikecilkan dan dioptimalkan.</small>
+    </div>
+    <div class="picker-grid" id="picker-grid"></div>
+  </div>
+</div>
+</body>
+</html>
