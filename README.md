@@ -1,4 +1,4 @@
-# Buah Hati Center — Website
+# Buah Hati Center
 
 Website for **Buah Hati Center**, a pediatric physiotherapy clinic in Jeulingke, Banda Aceh. Public site in Indonesian, English, and Acehnese, with a private admin panel for editing everything without touching code.
 
