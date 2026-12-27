@@ -59,7 +59,7 @@ async function move(table, rows, id, dir) {
 const nextOrder = (rows) => rows.reduce((m, r) => Math.max(m, r.sort_order + 1), 0);
 
 // ---------------------------------------------------------------- kerangka
-const NAVS = [["overview", "Overview", "grid"], ["content", "Website Content", "edit"], ["therapists", "Therapists", "users"], ["services", "Services", "heart"], ["articles", "Parent Guide / Articles", "book"], ["media", "Media Library", "image"], ["settings", "Website Settings", "gear"]];
+const NAVS = [["overview", "Overview", "grid"], ["content", "Website Content", "edit"], ["therapists", "Therapists", "users"], ["services", "Services", "heart"], ["articles", "Parent Guide / Articles", "book"], ["media", "Media Library", "image"], ["seo", "SEO", "gear"], ["settings", "Website Settings", "gear"]];
 const NAVIC = {
   grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
   edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
@@ -287,11 +287,11 @@ pages.articles = async (p) => {
   const sub = p.parts[1];
   if (sub) return articleForm(sub);
   const st = p.q.get("status") || "";
-  const [all, cats] = await Promise.all([db.from("articles").select("id,slug,title,image,status,published_at,category_id").order("published_at", { ascending: false }).order("id", { ascending: false }), db.from("categories").select("*").order("name")]);
+  const [all, cats] = await Promise.all([db.from("articles").select("id,slug,title,author,image,status,published_at,category_id").order("published_at", { ascending: false }).order("id", { ascending: false }), db.from("categories").select("*").order("name")]);
   const rows = st ? all.filter((a) => a.status === st) : all, cn = Object.fromEntries(cats.map((c) => [c.id, c.name]));
   setPage("articles", "Parent Guide / Articles", html`<a class="btn primary" href="#/articles/new">+ Artikel baru</a>`, html`
 <div class="pagetabs"><a href="#/articles" class="${!st ? "on" : ""}">Semua</a><a href="#/articles?status=published" class="${st === "published" ? "on" : ""}">Terbit</a><a href="#/articles?status=draft" class="${st === "draft" ? "on" : ""}">Draft</a></div>
-<div class="cards-list">${rows.map((r) => html`<article class="row-card ${r.status !== "published" ? "off" : ""}"><img src="${mu(r.image)}" alt="" class="thumb-sm"><div class="grow"><b>${r.title}</b><small class="muted">${cn[r.category_id] || "Tanpa kategori"} · ${r.published_at}${r.status === "published" && r.published_at > today() ? html` · <em>terjadwal</em>` : ""}</small></div>
+<div class="cards-list">${rows.map((r) => html`<article class="row-card ${r.status !== "published" ? "off" : ""}"><img src="${mu(r.image)}" alt="" class="thumb-sm"><div class="grow"><b>${r.title}</b><small class="muted">${cn[r.category_id] || "Tanpa kategori"} · ${r.author || "Tanpa penulis"} · ${r.published_at}${r.status === "published" && r.published_at > today() ? html` · <em>terjadwal</em>` : ""}</small></div>
 <button class="pill ${r.status}" data-act="toggle" data-table="articles" data-field="status" data-id="${r.id}" data-val="${r.status === "published" ? "draft" : "published"}" title="Klik untuk ubah status">${r.status === "published" ? "Published" : "Draft"}</button>
 <div class="row-actions"><a class="btn sm ghost" href="/parent-guide/${r.slug}?preview=1" target="_blank" rel="noopener">Lihat</a><a class="btn sm" href="#/articles/${r.id}">Edit</a><button class="icon-btn danger" data-act="del" data-table="articles" data-id="${r.id}" data-name="${r.title}" aria-label="Hapus">🗑</button></div></article>`)}${rows.length ? "" : html`<p class="empty card">Belum ada artikel.</p>`}</div>
 <section class="card" id="kategori"><header class="card-head"><h2>Kategori artikel</h2></header><div class="cat-list">
@@ -314,11 +314,16 @@ async function articleForm(id) {
   setPage("articles", id === "new" ? "Artikel baru" : "Edit artikel", html`<a class="btn ghost" href="#/articles">Batal</a><button class="btn" form="f" type="submit" name="stay" value="1">Simpan & lanjut</button><button class="btn primary" form="f" type="submit">Simpan</button>`, html`
 <form id="f" class="form-grid wide-main" data-submit="saveArticle" data-id="${id === "new" ? "" : id}"><div class="stack">
 <section class="card"><div class="fields"><label class="field wide"><span class="lbl">Judul *</span><input name="title" required value="${row.title || ""}" class="title-input"></label>
+<label class="field wide"><span class="lbl">Nama penulis *</span><input name="author" required maxlength="80" value="${row.author || ""}" placeholder="mis. Nama terapis, S.Ft"></label>
 <label class="field wide"><span class="lbl">Ringkasan (tampil di daftar artikel & hasil pencarian Google)</span><textarea name="summary" rows="2" maxlength="300">${row.summary || ""}</textarea></label></div></section>
 <section class="card"><header class="card-head"><h2>Isi artikel</h2><div class="tabs" data-tabs><button type="button" class="tab on" data-tab="write">Tulis</button><button type="button" class="tab" data-tab="view" id="md-preview-tab">Pratinjau</button></div></header>
 <div class="tabpane on" data-pane="write"><div class="mdbar"><button type="button" data-md="h2">Judul</button><button type="button" data-md="h3">Subjudul</button><button type="button" data-md="b"><b>B</b></button><button type="button" data-md="i"><i>I</i></button><button type="button" data-md="ul">• Daftar</button><button type="button" data-md="ol">1. Daftar</button><button type="button" data-md="tip">Kotak tips</button><button type="button" data-md="link">Tautan</button><button type="button" data-md="img">Gambar</button></div>
 <textarea name="body" id="body" rows="22" class="mono">${row.body || ""}</textarea><p class="hint">Format: <code>## Judul</code>, <code>### Subjudul</code>, <code>**tebal**</code>, <code>*miring*</code>, <code>- daftar</code>, <code>1. daftar</code>, <code>&gt; kotak tips</code>, <code>[teks](https://…)</code>. Baris kosong memisahkan paragraf.</p></div>
 <div class="tabpane" data-pane="view"><div class="prose-preview" id="md-out"></div></div></section>
+<section class="card"><header class="card-head"><h2>SEO artikel</h2></header><div class="fields">
+<label class="field wide"><span class="lbl">Judul SEO (kosong = judul artikel)</span><input name="seo_title" maxlength="80" value="${row.seo_title || ""}"></label>
+<label class="field wide"><span class="lbl">Deskripsi SEO (kosong = ringkasan)</span><textarea name="seo_description" rows="2" maxlength="200">${row.seo_description || ""}</textarea></label>
+<label class="field wide"><span class="lbl">Tampil di Google</span><select name="noindex"><option value="">Ya</option><option value="1" ${row.noindex ? raw("selected") : ""}>Tidak</option></select></label></div></section>
 ${trPanel("article", row, row.tr || {})}</div>
 <div class="stack"><section class="card"><span class="lbl">Status</span><div class="seg two"><label><input type="radio" name="status" value="draft" ${row.status !== "published" ? raw("checked") : ""}><span>Draft</span></label><label><input type="radio" name="status" value="published" ${row.status === "published" ? raw("checked") : ""}><span>Published</span></label></div>
 <label class="field"><span class="lbl">Tanggal publikasi</span><input type="date" name="published_at" value="${row.published_at || today()}"></label><p class="hint">Tanggal di masa depan = artikel baru tampil pada tanggal itu.</p>
@@ -328,7 +333,7 @@ ${row.id ? html`<a class="btn sm ghost block" href="/parent-guide/${row.slug}?pr
 }
 submits.saveArticle = async (form, e) => {
   const f = form.elements, id = form.dataset.id;
-  const row = { title: f.title.value.trim(), summary: f.summary.value.trim(), body: f.body.value, image: f.image.value, status: form.querySelector("[name=status]:checked").value, published_at: f.published_at.value || today(), category_id: f.category_id.value ? +f.category_id.value : null, tr: readTr(form, "article"), updated_at: new Date().toISOString() };
+  const row = { author: f.author.value.trim(), seo_title: f.seo_title.value.trim(), seo_description: f.seo_description.value.trim(), noindex: !!f.noindex.value, title: f.title.value.trim(), summary: f.summary.value.trim(), body: f.body.value, image: f.image.value, status: form.querySelector("[name=status]:checked").value, published_at: f.published_at.value || today(), category_id: f.category_id.value ? +f.category_id.value : null, tr: readTr(form, "article"), updated_at: new Date().toISOString() };
   let nid = id;
   if (id) await db.from("articles").update(row).eq("id", id);
   else { const slugs = (await db.from("articles").select("slug")).map((a) => a.slug); row.slug = uniqueSlug(slugify(row.title), slugs); nid = (await db.from("articles").insert(row))[0].id; }
@@ -374,6 +379,28 @@ pages.media = async () => {
 <div class="inline-form">${m.path.startsWith("seed/") ? "" : html`<label class="btn sm ghost">Ganti file<input type="file" accept="image/*" hidden data-replace="${m.id}" data-path="${m.path}"></label>`}<button class="btn sm danger" type="button" data-act="del-media" data-id="${m.id}" data-path="${m.path}" data-used="${used[m.path] || 0}">Hapus</button></div></div></article>`)}${rows.length ? "" : html`<p class="empty card">Belum ada media.</p>`}</div>`);
 };
 submits.saveAlt = async (form) => { await db.from("media").update({ alt: form.elements.alt.value.trim() }).eq("id", form.dataset.id); toast("Disimpan"); };
+
+// ---- SEO
+const SEO_PAGES = [["home", "Beranda", "/"], ["about", "Tentang", "/about"], ["services", "Layanan", "/services"], ["guide", "Parent Guide", "/parent-guide"], ["contact", "Kontak", "/contact"]];
+pages.seo = async () => {
+  const rows = await db.from("settings").select("*"), V = Object.assign({}, SETTINGS_DEFAULTS);
+  rows.forEach((r) => { V[r.key] = r.value; });
+  setPage("seo", "SEO", html`<button class="btn" type="button" data-act="sitemap">Unduh sitemap.xml</button><button class="btn primary" form="seof" type="submit">Simpan SEO</button>`, html`
+<form id="seof" class="stack" data-submit="saveSeo">
+<section class="card"><header class="card-head"><h2>Umum</h2></header><div class="fields">
+<label class="field wide"><span class="lbl">Alamat website</span><input name="site_url" type="url" value="${V.site_url}" placeholder="https://domain-anda.com"></label>
+<label class="field wide"><span class="lbl">Deskripsi default</span><textarea name="meta_description" rows="3">${V.meta_description}</textarea></label>
+<label class="field wide"><span class="lbl">Sembunyikan seluruh situs dari mesin pencari</span><select name="seo_noindex"><option value="">Tidak (disarankan)</option><option value="1" ${V.seo_noindex ? raw("selected") : ""}>Ya</option></select></label></div>
+${imageField("og_image", V.og_image, "Gambar default saat dibagikan", "Ukuran ideal 1200 x 630.")}</section>
+${SEO_PAGES.map(([k, l]) => html`<section class="card"><header class="card-head"><h2>${l}</h2></header><div class="fields">
+<label class="field wide"><span class="lbl">Judul di Google (ideal maks. 60 karakter)</span><input name="seo_${k}_title" maxlength="80" value="${V[`seo_${k}_title`]}"></label>
+<label class="field wide"><span class="lbl">Deskripsi (ideal maks. 160 karakter)</span><textarea name="seo_${k}_desc" rows="2" maxlength="200">${V[`seo_${k}_desc`]}</textarea></label></div></section>`)}</form>`);
+};
+submits.saveSeo = async (form) => {
+  const cur = Object.fromEntries((await db.from("settings").select("*")).map((r) => [r.key, r]));
+  const batch = Object.keys(SETTINGS_DEFAULTS).filter((k) => form.elements[k]).map((k) => ({ key: k, value: form.elements[k].value.trim(), tr: (cur[k] || {}).tr || {} }));
+  await db.from("settings").upsert(batch, "key"); toast("Pengaturan SEO disimpan");
+};
 
 // ---- pengaturan
 pages.settings = async () => {
@@ -422,6 +449,13 @@ submits.savePassword = async (form) => {
 
 // ---------------------------------------------------------------- aksi (klik)
 const acts = {
+  async sitemap() {
+    const [s, arts] = await Promise.all([db.from("settings").select("*").eq("key", "site_url"), db.from("articles").select("slug,noindex").eq("status", "published").lte("published_at", today())]);
+    const base = ((s[0] || {}).value || location.origin).replace(/\/$/, "");
+    const urls = SEO_PAGES.map((p) => p[2]).concat(arts.filter((x) => !x.noindex).map((x) => "/parent-guide/" + x.slug));
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(base + u)}</loc></url>`).join("\n")}\n</urlset>\n`;
+    const el = document.createElement("a"); el.href = URL.createObjectURL(new Blob([xml], { type: "application/xml" })); el.download = "sitemap.xml"; el.click();
+  },
   async toggle(b) { const v = b.dataset.field === "status" ? b.dataset.val : b.dataset.val === "1"; await db.from(b.dataset.table).update({ [b.dataset.field]: v }).eq("id", b.dataset.id); render(); },
   async move(b) { const rows = await db.from(b.dataset.table).select("id,sort_order").order("sort_order").order("id"); await move(b.dataset.table, rows, +b.dataset.id, +b.dataset.dir); render(); },
   async "move-item"(b) { const { parts } = hashInfo(); const rows = await db.from("items").select("id,sort_order").eq("kind", parts[1]).order("sort_order").order("id"); await move("items", rows, +b.dataset.id, +b.dataset.dir); render(); },

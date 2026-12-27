@@ -101,7 +101,7 @@ export const svcCard = (s) => html`<article class="svc-card tint-${s.color} reve
   <a class="more" href="${L("/services")}#${s.slug}">${t("learn_more")}${icon("arrow")}</a></div></article>`;
 export const artCard = (a, big = false) => html`<article class="art-card ${big ? "art-big" : ""} reveal">
   <a class="art-img" href="${L("/parent-guide/" + a.slug)}" tabindex="-1" aria-hidden="true"><img src="${mu(a.image)}" alt="" loading="lazy" width="640" height="520"></a>
-  <div class="art-body"><div class="art-meta">${a.categories ? html`<span class="chip">${tx(a.categories, "name")}</span>` : ""}<time datetime="${a.published_at}">${fmtDate(a.published_at)}</time></div>
+  <div class="art-body"><div class="art-meta">${a.categories ? html`<span class="chip">${tx(a.categories, "name")}</span>` : ""}<time datetime="${a.published_at}">${fmtDate(a.published_at)}</time><span>${a.author || "Tim " + S.site_name}</span></div>
   <h3><a href="${L("/parent-guide/" + a.slug)}">${tx(a, "title")}</a></h3><p>${tx(a, "summary")}</p>
   <a class="more" href="${L("/parent-guide/" + a.slug)}">${t("read")}${icon("arrow")}</a></div></article>`;
 
@@ -111,7 +111,11 @@ function setTag(sel, make, attrs) {
   if (!el) { el = document.createElement(make); document.head.appendChild(el); }
   Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
 }
-export function setMeta({ title, desc, image, noindex }) {
+export function setMeta({ title, desc, image, noindex, author }) {
+  const pg = document.documentElement.dataset.page;
+  title = S[`seo_${pg}_title`] || title; desc = S[`seo_${pg}_desc`] || desc;
+  if (!author && S.og_image) image = mu(S.og_image);
+  noindex = noindex || !!S.seo_noindex;
   const full = title ? `${title} · ${S.site_name}` : `${S.site_name} — ${S.site_tagline}`;
   document.title = full;
   const d = String(desc || S.meta_description || "").slice(0, 160), base = siteBase();
@@ -126,6 +130,11 @@ export function setMeta({ title, desc, image, noindex }) {
   if (image) og["og:image"] = /^https?:/.test(image) ? image : base + image;
   Object.entries(og).forEach(([p, v]) => setTag(`meta[property="${p}"]`, "meta", { property: p, content: v }));
   if (noindex) setTag('meta[name="robots"]', "meta", { name: "robots", content: "noindex" });
+  if (author) {
+    setTag('meta[name="author"]', "meta", { name: "author", content: author });
+    setTag("script[data-article]", "script", { type: "application/ld+json", "data-article": "" });
+    document.head.querySelector("script[data-article]").textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description: d, image: og["og:image"], author: { "@type": "Person", name: author }, mainEntityOfPage: url });
+  }
   setTag('script[type="application/ld+json"]', "script", { type: "application/ld+json" });
   document.head.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "PhysicalTherapy", name: S.site_name, description: S.meta_description, telephone: S.phone, email: S.email || undefined, address: S.address, url: base });
 }

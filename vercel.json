@@ -63,11 +63,5 @@
    ]
   }
  ],
- "redirects": [
-  {
-   "source": "/admin",
-   "destination": "/",
-   "permanent": false
-  }
- ]
+ "redirects": []
 }

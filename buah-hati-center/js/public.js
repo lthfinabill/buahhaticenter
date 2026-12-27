@@ -159,11 +159,11 @@ ${creds.length ? html`<section class="section tight"><div class="wrap panel pane
     const pub = arts.filter((x) => x.status === "published"), j = pub.findIndex((x) => x.id === a.id);
     const next_a = j > 0 ? pub[j - 1] : null, prev_a = j >= 0 && j < pub.length - 1 ? pub[j + 1] : null;   // diurutkan terbaru -> terlama
     const related = pub.filter((x) => x.id !== a.id && a.category_id && x.category_id === a.category_id).slice(0, 3);
-    setMeta({ title: tx(a, "title"), desc: tx(a, "summary"), image: mu(a.image), noindex: !live });
+    setMeta({ title: a.seo_title || tx(a, "title"), desc: a.seo_description || tx(a, "summary"), image: mu(a.image), noindex: !live || !!a.noindex, author: a.author || "Tim " + S.site_name });
     return ["guide", html`
 <article class="article">${!live ? html`<div class="preview-note">${t("preview_note")}</div>` : ""}
 <header class="art-head"><div class="wrap narrow"><a class="back" href="${L("/parent-guide")}">${icon("arrow-left")}${t("back_guide")}</a>
-  <div class="art-meta">${a.categories ? html`<a class="chip" href="${L("/parent-guide")}?kategori=${a.categories.slug}">${tx(a.categories, "name")}</a>` : ""}<time datetime="${a.published_at}">${t("published")} ${fmtDate(a.published_at)}</time><span>· ${readMinutes(tx(a, "body"))} ${t("min_read")}</span></div>
+  <div class="art-meta">${a.categories ? html`<a class="chip" href="${L("/parent-guide")}?kategori=${a.categories.slug}">${tx(a.categories, "name")}</a>` : ""}<time datetime="${a.published_at}">${t("published")} ${fmtDate(a.published_at)}</time><span>· ${readMinutes(tx(a, "body"))} ${t("min_read")}</span><span>· ${lang === "en" ? "By" : "Oleh"} ${a.author || "Tim " + S.site_name}</span></div>
   <h1>${tx(a, "title")}</h1><p class="lead">${tx(a, "summary")}</p></div></header>
 <div class="wrap narrow"><figure class="art-cover"><img src="${mu(a.image)}" alt="" width="640" height="520" fetchpriority="high"></figure>
   <div class="prose">${raw(md(tx(a, "body")))}</div><p class="disclaimer">${c("pg_disclaimer")}</p>

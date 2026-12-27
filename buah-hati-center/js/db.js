@@ -1,8 +1,6 @@
-// Mode statis: data dari data.js. Versi Supabase ada di /disabled-admin/db.supabase.js
+// Situs publik memakai Supabase bila sudah terisi; bila belum/gagal, memakai data.js. Admin selalu Supabase.
 import D from "/js/data.js";
-export const configured = true;
-export const auth = { user: null };
-export const storage = { url: (p) => "/assets/" + p };
+import * as sb from "/js/db.supabase.js";
 class Q {
   constructor(t) { this.r = [...(D[t] || [])]; this.o = []; this.one = false; }
   select() { return this; }
@@ -20,4 +18,16 @@ class Q {
     return Promise.resolve(this.one ? r[0] || null : r).then(ok, no);
   }
 }
-export const db = { from: (t) => new Q(t) };
+const isAdmin = location.pathname.startsWith("/admin");
+let live = isAdmin;
+if (!isAdmin && sb.configured) {
+  try {
+    const q = Promise.all([sb.db.from("content").select("key").limit(1), sb.db.from("articles").select("author").limit(1)]);   // gagal bila setup.sql baru belum dijalankan
+    const [r] = await Promise.race([q, new Promise((_, no) => setTimeout(no, 3000))]);
+    live = r.length > 0;
+  } catch (e) {}
+}
+export const configured = isAdmin ? sb.configured : true;
+export const auth = sb.auth;
+export const db = live ? sb.db : { from: (t) => new Q(t) };
+export const storage = live ? sb.storage : { url: (p) => "/assets/" + p };

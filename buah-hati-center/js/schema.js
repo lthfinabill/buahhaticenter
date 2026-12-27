@@ -757,6 +757,19 @@ export const SETTINGS_DEFAULTS = {
  "tiktok": "",
  "youtube": "",
  "site_url": "",
+ "og_image": "",
+ "seo_noindex": "",
+ "seo_home_title": "",
+ "seo_home_desc": "",
+ "seo_about_title": "",
+ "seo_about_desc": "",
+ "seo_services_title": "",
+ "seo_services_desc": "",
+ "seo_guide_title": "",
+ "seo_guide_desc": "",
+ "seo_contact_title": "",
+ "seo_contact_desc": "",
+
  "phone2": "0821-8753-1270"
 };
 export const CONTENT_DEFAULTS = {
