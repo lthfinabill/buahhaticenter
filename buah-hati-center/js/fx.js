@@ -34,7 +34,7 @@ export async function initFx() {
     if (track) {
       h.classList.add("is-pinned"); made.push(h);
       const dist = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
-      gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: h, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, snap: { snapTo: 1 / Math.max(1, track.children.length - 3), duration: 0.35, ease: "power1.inOut" } } });
+      gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: h, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
     }
     // 2. Pinned & scrubbed (langkah pendampingan)
     const st = document.querySelector(".story");
@@ -54,30 +54,19 @@ export async function initFx() {
   $$(".hero-art figure, .hero .blob").forEach((el, i) =>
     gsap.to(el, { y: [-60, -130, -90][i % 3], ease: "none", scrollTrigger: { trigger: el.closest(".hero"), start: "top top", end: "bottom top", scrub: true } }));
 
-  // 5. Text reveal: satu gaya untuk semua, teks naik dari balik garis
-  const split = (node) => [...node.childNodes].forEach((n) => {
-    if (n.nodeType !== 3) return split(n);
-    const f = document.createDocumentFragment();
-    n.textContent.split(/(\s+)/).forEach((w) => {
-      if (!w.trim()) return f.append(w);
-      const o = document.createElement("span"), x = document.createElement("span");
-      o.className = "tw"; x.textContent = w; o.append(x); f.append(o);
-    });
-    n.replaceWith(f);
+  // 5. Text reveal
+  $$("main h2").filter((el) => !el.children.length && !el.closest(".hscroll, .story, .form-card")).forEach((el) => {
+    el.setAttribute("aria-label", el.textContent.trim());
+    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="fx-word" aria-hidden="true">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join(" ");
+    gsap.to(el.children, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 60%", scrub: true } });
   });
-  $$("main h1, main h2").filter((el) => !el.closest(".form-card, .ask-answer")).forEach((el) => {
-    split(el);
-    gsap.from($$(".tw > span", el), { yPercent: 115, duration: 0.9, ease: "power4.out", stagger: 0.05, scrollTrigger: { trigger: el, start: "top 90%", once: true } });
-  });
-  $$(".hero .lead, .sec-head p, .split-copy p, .why-intro p, .ask-grid > div > p").forEach((el) =>
-    gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)", y: 24 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.9, delay: 0.2, ease: "power4.out", clearProps: "clipPath,transform", scrollTrigger: { trigger: el, start: "top 92%", once: true } }));
 
   // 6. Image reveal & masking
   $$(".art-frame, .why-art, .art-img").forEach((el) =>
     gsap.fromTo(el, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: 1.3, ease: "power2.out", clearProps: "clipPath", scrollTrigger: { trigger: el, start: "top 85%", once: true } }));
 
   // 7. Staggered animation
-  const items = $$(".why-item, .art-card, main .reveal").filter((el) => !el.closest(".hscroll, .story") && !el.matches(".sec-head, .split-copy, .why-intro"));
+  const items = $$(".why-item, .art-card, main .reveal").filter((el) => !el.closest(".hscroll, .story"));
   const uniq = [...new Set(items)];
   if (uniq.length) {
     gsap.set(uniq, { autoAlpha: 0, y: 44 });
