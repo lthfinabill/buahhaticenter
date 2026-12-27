@@ -72,12 +72,12 @@ const NAVIC = {
 let siteName = "Buah Hati Center";
 function layout() {
   root.innerHTML = html`<div class="shell"><aside class="side" id="side">
-  <a class="side-brand" href="#/"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#2455E8"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#FFD83D" stroke-width="2.2"/><path d="M20 28.5c-5.2-3.4-7.6-6.2-7.6-9a4.1 4.1 0 0 1 7.6-2 4.1 4.1 0 0 1 7.6 2c0 2.8-2.4 5.6-7.6 9z" fill="#FF7043"/></svg><span><b>${siteName}</b><small>Admin Dashboard</small></span></a>
+  <a class="side-brand" href="#/"><img class="logo" src="/assets/img/logo-mark.svg" alt="Logo Buah Hati Center" width="38" height="38"><span><b>${siteName}</b><small>Admin Dashboard</small></span></a>
   <nav class="side-nav" aria-label="Admin">${NAVS.map(([k, l, ic]) => html`<a href="#/${k === "overview" ? "" : k}" data-nav="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${raw(NAVIC[ic])}</svg>${l}</a>`)}</nav>
   <div class="side-foot"><a class="viewsite" href="/" target="_blank" rel="noopener">Lihat website ↗</a>
   <button class="logout" type="button" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15 8l4 4-4 4M19 12H9"/></svg>Logout</button>
   <small class="who">Masuk sebagai <b>${auth.user ? auth.user.email : ""}</b></small></div></aside><div class="scrim" id="scrim"></div>
-  <div class="main"><header class="topbar"><button class="menu-btn" id="menu-btn" aria-label="Menu" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1 id="ttl"></h1><div class="top-actions" id="acts"></div></header>
+  <div class="main"><header class="topbar"><button class="menu-btn" id="menu-btn" aria-label="Menu" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="top-logo" href="#/" aria-label="Overview"><img src="/assets/img/logo-mark.svg" alt="" width="30" height="30"></a><h1 id="ttl"></h1><div class="top-actions" id="acts"></div></header>
   <div class="content" id="view"></div></div></div>`.s;
 }
 function setPage(active, title, actions, body) {
@@ -90,7 +90,7 @@ function setPage(active, title, actions, body) {
 // ---------------------------------------------------------------- login
 function showLogin(msg, email = "") {
   document.title = "Masuk · Admin"; 
-  root.innerHTML = html`<main class="login-card"><svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#2455E8"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#FFD83D" stroke-width="2.2"/><path d="M20 28.5c-5.2-3.4-7.6-6.2-7.6-9a4.1 4.1 0 0 1 7.6-2 4.1 4.1 0 0 1 7.6 2c0 2.8-2.4 5.6-7.6 9z" fill="#FF7043"/></svg>
+  root.innerHTML = html`<main class="login-card"><img class="logo" src="/assets/img/logo-mark.svg" alt="Logo Buah Hati Center" width="56" height="56">
   <h1>Masuk Admin</h1><p class="hint">${siteName} · Fisioterapi Anak</p>${msg ? html`<div class="flash err" role="alert">${msg}</div>` : ""}
   <form id="login"><label class="field"><span class="lbl">Email</span><input name="email" type="email" autocomplete="username" required value="${email}" autofocus></label>
   <label class="field"><span class="lbl">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
@@ -529,7 +529,7 @@ async function render() {
   const fn = pages[name] || pages.overview;
   await guard(() => fn(p));
 }
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => { $("#side")?.classList.remove("open"); $("#scrim")?.classList.remove("show"); render(); });
 async function start() {
   document.body.classList.remove("login-body");
   if (!configured) { root.innerHTML = '<main class="login-card"><h1>Belum terhubung ke Supabase</h1><p>Buka <code>js/config.js</code>, isi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code>, lalu muat ulang (lihat PANDUAN.md).</p></main>'; document.body.classList.add("login-body"); return; }
