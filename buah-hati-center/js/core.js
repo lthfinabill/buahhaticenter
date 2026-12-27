@@ -161,8 +161,7 @@ export function shell(nav, main) {
     <div><h4>${t("nav_contact")}</h4><ul class="contact-list"><li>${icon("map")}<span>${S.address}</span></li><li>${icon("phone")}<span>${phoneLinks()}</span></li>${S.email ? html`<li>${icon("mail")}<a href="mailto:${S.email}">${S.email}</a></li>` : ""}</ul></div>
   </div>
   <p class="foot-big" aria-hidden="true">${c("footer_big")}</p>
-  <p class="foot-copy">© ${new Date().getFullYear()} ${S.site_name}. ${c("footer_copy")}</p></div></footer>
-<a class="wa-float" href="${waUrl()}" target="_blank" rel="noopener" aria-label="${t("wa_float")}">${icon("whatsapp")}<span>${t("wa_float")}</span></a>`;
+  <p class="foot-copy">© ${new Date().getFullYear()} ${S.site_name}. ${c("footer_copy")}</p></div></footer>`;
   document.body.className = "lang-" + lang;
   document.body.innerHTML = hdr.s + `<main id="main">${out(main)}</main>` + ftr.s;
 }

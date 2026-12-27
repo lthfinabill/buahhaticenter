@@ -4,6 +4,12 @@ const load = (src) => new Promise((ok, no) => { const e = document.createElement
 
 export async function initFx() {
   logoFallback(); navState(); progressBar();
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ask]"); if (!b) return;
+    $$("[data-ask]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $$("[data-answer]").forEach((x) => (x.hidden = x.dataset.answer !== b.dataset.ask));
+    window.ScrollTrigger?.refresh();
+  });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
     await load("gsap@3.12.5/dist/gsap.min.js");

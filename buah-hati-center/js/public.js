@@ -6,6 +6,7 @@ const { db, auth, lang, L, t, tx, c, S, html, raw, out, esc, icon, mu, tcat, lin
 const { mapEmbed, mapLink } = K;
 const page = document.documentElement.dataset.page || "home";
 
+const ASK = { "keterlambatan-perkembangan-motorik": "Belum duduk, merangkak, atau jalan", "gangguan-tumbuh-kembang": "Cerebral palsy, down syndrome", "kelainan-postur": "Postur dan tulang belakang", "kelainan-bawaan-lahir": "Kelainan bawaan lahir", "gangguan-makan": "Sulit mengunyah dan menelan", "massage-bayi": "Pijat bayi", "terapi-batuk-pilek": "Batuk dan pilek" };
 const getServices = () => db.from("services").select("*").order("sort_order").order("id");
 const getTherapists = () => db.from("therapists").select("*").order("sort_order").order("id");
 const getItems = (kind) => db.from("items").select("*").eq("kind", kind).order("sort_order").order("id");
@@ -34,7 +35,13 @@ const pages = {
       <figure class="polaroid p-right"><img src="${mu(c("hero_image3"))}" alt="" width="640" height="520"></figure>
       <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
     </div></div></section>
-${c("marquee") ? html`<div class="marquee" aria-hidden="true"><div class="marquee-track">${[1, 2].map(() => c("marquee").split(",").map((w) => html`<span>${w.trim()}</span><i>✦</i>`))}</div></div>` : ""}
+<section class="ask"><div class="wrap ask-grid">
+  <div><h2>${lang === "en" ? "What is your child working on?" : "Si kecil sedang butuh bantuan apa?"}</h2>
+  <p>${lang === "en" ? "Pick the closest one to see the related service." : "Pilih yang paling mendekati, lalu lihat layanan yang sesuai."}</p>
+  <div class="ask-picks">${services.map((s, i) => html`<button type="button" class="pebble" aria-pressed="${i ? "false" : "true"}" data-ask="${i}">${(lang === "id" && ASK[s.slug]) || tx(s, "name")}</button>`)}</div></div>
+  <div class="ask-answer" aria-live="polite">${services.map((s, i) => html`<article data-answer="${i}" ${i ? raw("hidden") : ""}><img src="${mu(s.image)}" alt="" loading="lazy" width="640" height="520"><h3>${tx(s, "name")}</h3><p>${tx(s, "short")}</p>
+    <div class="ask-cta"><a class="btn btn-dark" href="${waUrl("Halo Buah Hati Center, saya ingin bertanya tentang " + s.name + " untuk anak saya.")}" target="_blank" rel="noopener">${lang === "en" ? "Ask on WhatsApp" : "Tanya lewat WhatsApp"}</a><a class="more" href="${L("/services")}#${s.slug}">${t("learn_more")}</a></div></article>`)}</div>
+</div></section>
 
 <section class="section"><div class="wrap panel panel-cream split">
   <div class="split-art reveal"><div class="art-frame"><img src="${mu(c("about_image"))}" alt="" loading="lazy" width="640" height="520"></div>
