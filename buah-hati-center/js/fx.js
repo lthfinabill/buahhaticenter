@@ -1,6 +1,6 @@
 // Efek scroll: GSAP ScrollTrigger (scroll asli browser). Bila CDN gagal atau "kurangi gerakan" aktif, halaman tampil biasa.
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-const load = (src) => new Promise((ok, no) => { const e = document.createElement("script"); e.src = "https://cdn.jsdelivr.net/npm/" + src; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+const load = (src) => new Promise((ok, no) => { const e = document.createElement("script"); e.src = "/assets/vendor/" + src; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
 
 export async function initFx() {
   logoFallback(); navState(); progressBar();
@@ -10,11 +10,11 @@ export async function initFx() {
     $$("[data-answer]").forEach((x) => (x.hidden = x.dataset.answer !== b.dataset.ask));
     window.ScrollTrigger?.refresh();
   });
-  // GSAP hanya diunduh di halaman yang memakainya (Beranda); halaman lain tampil langsung
-  if (!document.querySelector(".hscroll") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // GSAP hanya diunduh bila halaman punya elemen yang memakainya
+  if (!document.querySelector(".hscroll, .split-copy, .why-intro, .sec-head, main h2") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
-    await load("gsap@3.12.5/dist/gsap.min.js");
-    await load("gsap@3.12.5/dist/ScrollTrigger.min.js");
+    await load("gsap.min.js");
+    await load("ScrollTrigger.min.js");
   } catch (e) { return; }
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
@@ -36,18 +36,16 @@ export async function initFx() {
 
   // 5. Text reveal
   $$("main h2").filter((el) => !el.children.length && !el.closest(".hscroll, .story, .form-card")).forEach((el) => {
-    el.setAttribute("aria-label", el.textContent.trim());
-    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="fx-word" aria-hidden="true">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join(" ");
+    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="fx-word">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join(" ");
     gsap.to(el.children, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 60%", scrub: true } });
   });
 
   // Teks isi menyala kata per kata mengikuti scroll
   $$(".split-copy, .why-intro, .sec-head").filter((box) => !box.closest(".hscroll")).forEach((box) => {
     const words = $$("p", box).filter((p) => !p.children.length).flatMap((p) => {
-      p.setAttribute("aria-label", p.textContent.trim());
       p.replaceChildren(...p.textContent.trim().split(/\s+/).flatMap((w) => {
         const el = document.createElement("span");
-        el.className = "fx-word"; el.textContent = w; el.setAttribute("aria-hidden", "true");
+        el.className = "fx-word"; el.textContent = w;
         return [el, " "];
       }));
       return $$(".fx-word", p);

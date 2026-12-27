@@ -122,8 +122,8 @@ ${creds.length ? html`<section class="section tight"><div class="wrap panel pane
 <section class="section tight"><div class="wrap svc-list">${services.map((s, i) => html`<article class="svc-row tint-${s.color} ${i % 2 ? "flip" : ""} reveal" id="${s.slug}">
   <div class="svc-row-img"><img src="${mu(s.image)}" alt="" loading="lazy" width="640" height="520"></div>
   <div class="svc-row-body"><span class="chip">${String(i + 1).padStart(2, "0")}</span><h2>${tx(s, "name")}</h2><p class="lead-sm">${tx(s, "short")}</p>
-  <h4>${t("goal")}</h4><p>${tx(s, "goal")}</p>
-  ${s.suitable ? html`<h4>${t("suitable")}</h4><ul class="checks">${lines(tx(s, "suitable")).map((l) => html`<li>${icon("check")}<span>${l}</span></li>`)}</ul>` : ""}
+  <h4 aria-level="3">${t("goal")}</h4><p>${tx(s, "goal")}</p>
+  ${s.suitable ? html`<h4 aria-level="3">${t("suitable")}</h4><ul class="checks">${lines(tx(s, "suitable")).map((l) => html`<li>${icon("check")}<span>${l}</span></li>`)}</ul>` : ""}
   <div class="facts">${s.age_range ? html`<span>${icon("users")}<small>${t("age")}</small><b>${tx(s, "age_range")}</b></span>` : ""}${s.duration ? html`<span>${icon("clock")}<small>${t("duration")}</small><b>${tx(s, "duration")}</b></span>` : ""}</div>
   <a class="btn btn-dark" href="${L("/contact")}?layanan=${s.id}#booking">${t("book_service")}${icon("arrow")}</a></div></article>`)}</div></section>
 <section class="section"><div class="wrap cta reveal"><span class="spark s1"></span><span class="spark s2"></span><h2>${c("sv_note_title")}</h2><p>${c("sv_note_text")}</p>
@@ -182,9 +182,9 @@ ${related.length ? html`<section class="section tight"><div class="wrap"><h2 cla
 <section class="page-hero compact"><div class="blob b1"></div><div class="wrap center">${eyebrow(c("ct_eyebrow"))}<h1>${c("ct_title")}</h1><p class="lead">${c("ct_text")}</p>
   <a class="btn btn-wa big" href="${waUrl()}" target="_blank" rel="noopener">${icon("whatsapp")}${t("wa_chat")}</a></div></section>
 <section class="section tight"><div class="wrap contact-grid"><div class="info-col">
-  <article class="info-card tint-butter reveal"><span class="ico">${icon("map")}</span><div><h3>${t("address")}</h3><p>${S.address}</p><a class="more" href="${mapLink()}" target="_blank" rel="noopener">${t("open_maps")}${icon("arrow")}</a></div></article>
-  <article class="info-card tint-mint reveal"><span class="ico">${icon("clock")}</span><div><h3>${t("hours_h")}</h3><ul class="hours">${hours().map(([d, h]) => html`<li><span>${d}</span><b>${h}</b></li>`)}</ul></div></article>
-  <article class="info-card tint-lav reveal"><span class="ico">${icon("phone")}</span><div><h3>${t("nav_contact")}</h3><p>${K.phoneLinks()}${S.email ? html`<br><a href="mailto:${S.email}">${S.email}</a>` : ""}</p>
+  <article class="info-card tint-butter reveal"><span class="ico">${icon("map")}</span><div><h3 aria-level="2">${t("address")}</h3><p>${S.address}</p><a class="more" href="${mapLink()}" target="_blank" rel="noopener">${t("open_maps")}${icon("arrow")}</a></div></article>
+  <article class="info-card tint-mint reveal"><span class="ico">${icon("clock")}</span><div><h3 aria-level="2">${t("hours_h")}</h3><ul class="hours">${hours().map(([d, h]) => html`<li><span>${d}</span><b>${h}</b></li>`)}</ul></div></article>
+  <article class="info-card tint-lav reveal"><span class="ico">${icon("phone")}</span><div><h3 aria-level="2">${t("nav_contact")}</h3><p>${K.phoneLinks()}${S.email ? html`<br><a href="mailto:${S.email}">${S.email}</a>` : ""}</p>
     <div class="socials dark">${["instagram", "facebook", "tiktok", "youtube"].filter((k) => S[k]).map((k) => html`<a href="${S[k]}" target="_blank" rel="noopener" aria-label="${k}">${icon(k)}</a>`)}</div></div></article>
 </div>
 <div class="form-card reveal" id="booking"><h2>${c("bk_title")}</h2><p>${t("bk_wa_text")}</p>
@@ -196,7 +196,7 @@ ${related.length ? html`<section class="section tight"><div class="wrap"><h2 cla
     <label>${t("f_note")}<textarea name="message" rows="4" maxlength="1500"></textarea></label>
     <button class="btn btn-dark big" type="submit" data-sending="${t("f_sending")}">${t("f_send")}${icon("arrow")}</button>
     <p class="fine">${t("f_priv")}</p><p class="form-err" role="alert" hidden data-msg="${t("f_err")}"></p></form>
-  <div class="form-ok" hidden><span class="ok-ico">${icon("check")}</span><h3>${t("f_ok_title")}</h3><p>${t("f_ok_text")}</p><a class="btn btn-wa big" id="wa-next" href="${waUrl()}" target="_blank" rel="noopener">${icon("whatsapp")}${t("f_ok_btn")}</a></div>
+  <div class="form-ok" hidden><span class="ok-ico">${icon("check")}</span><h3 aria-level="2">${t("f_ok_title")}</h3><p>${t("f_ok_text")}</p><a class="btn btn-wa big" id="wa-next" href="${waUrl()}" target="_blank" rel="noopener">${icon("whatsapp")}${t("f_ok_btn")}</a></div>
 </div></div></section>
 <section class="section"><div class="wrap"><div class="map-card reveal"><iframe title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapEmbed()}" allowfullscreen></iframe></div><div class="map-open"><a class="btn btn-ghost" href="${mapLink()}" target="_blank" rel="noopener">${icon("map")}${t("open_maps")}</a></div></div></section>`];
   },

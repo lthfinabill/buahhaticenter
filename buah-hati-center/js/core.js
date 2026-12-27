@@ -102,7 +102,7 @@ export const svcCard = (s) => html`<article class="svc-card tint-${s.color} reve
 export const artCard = (a, big = false) => html`<article class="art-card ${big ? "art-big" : ""} reveal">
   <a class="art-img" href="${L("/parent-guide/" + a.slug)}" tabindex="-1" aria-hidden="true"><img src="${mu(a.image)}" alt="" loading="lazy" width="640" height="520"></a>
   <div class="art-body"><div class="art-meta">${a.categories ? html`<span class="chip">${tx(a.categories, "name")}</span>` : ""}<time datetime="${a.published_at}">${fmtDate(a.published_at)}</time><span>${a.author || "Tim " + S.site_name}</span></div>
-  <h3><a href="${L("/parent-guide/" + a.slug)}">${tx(a, "title")}</a></h3><p>${tx(a, "summary")}</p>
+  <h3 aria-level="2"><a href="${L("/parent-guide/" + a.slug)}">${tx(a, "title")}</a></h3><p>${tx(a, "summary")}</p>
   <a class="more" href="${L("/parent-guide/" + a.slug)}">${t("read")}${icon("arrow")}</a></div></article>`;
 
 // ---------- meta SEO
