@@ -13,9 +13,9 @@ export const SUPABASE_ANON_KEY = "sb_publishable_A4_seqyfVGxXHjoRf3gjnQ_MgbU2yox
 // Logo: taruh file logo di folder /asset pada repo GitHub (mis. asset/logo.png).
 // Jika nama/format file berbeda, ganti alamat di bawah. Jika file tidak ditemukan,
 // situs otomatis memakai logo bawaan (tidak error).
-export const LOGO_URL = "/asset/logo.png";
+export const LOGO_URL = "/assets/img/logo-mark.svg";
 // true = tampilkan nama + tagline di samping logo. Pakai false bila logo Anda sudah memuat tulisan nama klinik.
-export const LOGO_SHOW_TEXT = false;
+export const LOGO_SHOW_TEXT = true;
 
 // Google Maps — pilih salah satu cara agar PIN lokasi muncul (urutan prioritas dari atas):
 // 1) MAPS_EMBED_URL : Google Maps > cari klinik > Bagikan > "Sematkan peta" > salin isi src="..." saja.

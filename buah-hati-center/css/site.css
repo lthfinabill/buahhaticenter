@@ -537,3 +537,35 @@ html.smooth{scroll-behavior:auto!important}
   .form-card form,.form-card label{text-align:left}
   .form-card h2{font-size:1.5rem}
 }
+
+/* ===== Tema logo + efek scroll ===== */
+:root{--cream:#FBF5E6;--ink:#23444C;--ink2:#4F6A70;--line:#EFE5CC;--blue:#3F7884;--teal:#3F7884;--violet:#3F7884;--orange:#FAA67E;--coral:#FAA67E;--yellow:#FDDA7B;--sun:#FDDA7B;
+  --mint:#DCECEE;--sky:#DCECEE;--lav:#E6F0EF;--peach:#FFE3D4;--rose:#FFE8DC;--butter:#FFF0C4;--mint-d:#A9CDD3;--sky-d:#A9CDD3;--lav-d:#BCD8D6;--peach-d:#FAA67E;--rose-d:#FFC4A8;--butter-d:#FDDA7B;--r:28px;--r-lg:44px}
+.btn-dark{background:#3F7884;border-color:#3F7884;color:#fff;border-radius:999px}
+.btn-dark:hover{background:#23444C}
+.brand-logo{height:46px}.brand-text b{color:#3F7884}
+.footer{background:#2F5B64;color:#FBF5E6}.brand-light .brand-text b,.brand-light .brand-text small{color:#FBF5E6}
+.reveal,.reveal.in{opacity:1;transform:none}
+.reveal:not(.settled){transition:none}
+html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
+.fx-word{opacity:.15}
+.story{padding:88px 0;overflow:hidden}
+.story h2{text-align:center;font-size:clamp(1.7rem,3.5vw,2.6rem)}
+.story-bar{height:8px;border-radius:9px;background:var(--line);max-width:640px;margin:24px auto}
+.story-bar i{display:block;height:100%;border-radius:9px;background:#FAA67E;transform-origin:0 50%}
+.story-list{list-style:none;padding:0;margin:0 auto;max-width:640px;display:grid;gap:18px}
+.story-step{background:#FDDA7B;border-radius:44px;padding:36px;text-align:center}
+.story-step:nth-child(2n){background:#FAA67E}.story-step:nth-child(3n){background:#BCD8DC}
+.story-step span{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#FBF5E6;font-weight:700}
+.story.is-pinned{min-height:100vh;display:flex;align-items:center;padding:96px 0 32px}
+.story.is-pinned .wrap{width:100%}
+.story.is-pinned .story-list{display:grid;grid-template-areas:"s"}
+.story.is-pinned .story-step{grid-area:s}
+.hscroll.is-pinned{min-height:100vh;overflow:hidden;display:flex;align-items:center;padding:90px 0 24px}
+.hscroll.is-pinned .wrap{width:100%}
+.hscroll.is-pinned .svc-grid{display:flex;width:max-content}
+.hscroll.is-pinned .svc-card{width:330px;flex:none}
+.hscroll.is-pinned .svc-card img{max-height:30vh;width:100%;object-fit:cover}
+.hscroll.is-pinned .sec-head{margin-bottom:20px}
+.hscroll.is-pinned .sec-head p,.hscroll.is-pinned .center.mt{display:none}
+.hscroll.is-pinned .svc-card img{max-height:25vh}

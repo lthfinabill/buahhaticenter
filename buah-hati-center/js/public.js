@@ -15,6 +15,7 @@ const getArticles = (preview) => { let q = db.from("articles").select("*,categor
 const pages = {
   async home() {
     const [services, therapists, why, arts, testi] = await Promise.all([getServices(), getTherapists(), getItems("why"), getArticles(), getItems("testimonial")]);
+    const steps = await getItems("approach");
     const sv = services.filter((s) => s.featured), articles = arts.slice(0, 3);
     setMeta({ title: "", image: mu(c("hero_image")) });
     return ["home", html`
@@ -41,11 +42,15 @@ ${c("marquee") ? html`<div class="marquee" aria-hidden="true"><div class="marque
   <div class="split-copy reveal">${eyebrow(c("about_eyebrow"))}<h2>${c("about_title")}</h2><p>${c("about_text")}</p><p>${c("about_text2")}</p>${btn(c("about_btn_text"), c("about_btn_url"), "dark")}</div>
 </div></section>
 
-<section class="section tight"><div class="wrap">
+<section class="section tight hscroll"><div class="wrap">
   <header class="sec-head center reveal">${eyebrow(c("services_eyebrow"))}<h2>${c("services_title")}</h2><p>${c("services_text")}</p></header>
   <div class="svc-grid">${sv.map(svcCard)}</div>
   <div class="center mt">${btn(c("services_btn_text"), c("services_btn_url"), "ghost")}</div>
 </div></section>
+
+<section class="story"><div class="wrap"><h2>${lang === "en" ? "How we walk with your child" : "Langkah kami mendampingi si kecil"}</h2>
+  <div class="story-bar"><i></i></div>
+  <ol class="story-list">${steps.map((s, i) => html`<li class="story-step"><span>${i + 1}</span><h3>${tx(s, "title")}</h3><p>${tx(s, "body")}</p></li>`)}</ol></div></section>
 
 <section class="section"><div class="wrap panel panel-mint">
   <div class="why-grid">
