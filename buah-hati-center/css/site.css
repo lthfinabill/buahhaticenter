@@ -585,7 +585,6 @@ h3{font-size:var(--fs-h3);line-height:1.3}
 
 /* ===== Latar berlapis ===== */
 .hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-8%;top:4%;width:min(760px,70vw);aspect-ratio:1280/970;background:url(/assets/img/hati-garis.svg) center/contain no-repeat;opacity:.2}
 .hero .wrap{position:relative}
 .ask{background:#FDDA7B;padding:96px 0;border-radius:45% 55% 0 0/56px 72px 0 0;margin-top:40px}
 .ask-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
@@ -691,3 +690,15 @@ h3{font-size:var(--fs-h3);line-height:1.3}
 @media (max-width:600px){.story{padding:56px 0}.story-step{padding:28px 22px;border-radius:32px;min-height:230px;top:88px}
   .story-step:nth-child(2){top:102px}.story-step:nth-child(3){top:116px}.story-step:nth-child(4){top:130px}.story-step:nth-child(5){top:144px}.story-step:nth-child(n+6){top:158px}
   .nav{backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* bagian awal diturunkan sedikit */
+.hero .wrap{padding-top:28px}
+/* tumpukan kartu di tengah layar; margin-top (bukan bottom) agar kartu tidak terdorong sebelum semua menumpuk */
+.story-list{--top:max(92px,calc(50vh - 151px));--top:max(92px,calc(50svh - 151px))}
+.story-list .story-step{top:var(--top);height:auto;min-height:260px;margin:0}
+.story-list .story-step+.story-step{margin-top:16vh}
+.story-list .story-step:nth-child(2){top:calc(var(--top) + 14px)}
+.story-list .story-step:nth-child(3){top:calc(var(--top) + 28px)}
+.story-list .story-step:nth-child(4){top:calc(var(--top) + 42px)}
+.story-list .story-step:nth-child(5){top:calc(var(--top) + 56px)}
+.story-list .story-step:nth-child(n+6){top:calc(var(--top) + 70px)}
+.story-list::after{content:"";display:block;height:22vh}   /* tahan tumpukan lengkap sebentar */
