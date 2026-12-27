@@ -693,7 +693,6 @@ h3{font-size:var(--fs-h3);line-height:1.3}
 /* bagian awal diturunkan sedikit */
 .hero .wrap{padding-top:28px}
 /* tumpukan kartu di tengah layar; margin-top (bukan bottom) agar kartu tidak terdorong sebelum semua menumpuk */
-.story-list{--top:max(92px,calc(50vh - 151px));--top:max(92px,calc(50svh - 151px))}
 .story-list .story-step{top:var(--top);height:auto;min-height:260px;margin:0}
 .story-list .story-step+.story-step{margin-top:16vh}
 .story-list .story-step:nth-child(2){top:calc(var(--top) + 14px)}
@@ -702,3 +701,12 @@ h3{font-size:var(--fs-h3);line-height:1.3}
 .story-list .story-step:nth-child(5){top:calc(var(--top) + 56px)}
 .story-list .story-step:nth-child(n+6){top:calc(var(--top) + 70px)}
 .story-list::after{content:"";display:block;height:22vh}   /* tahan tumpukan lengkap sebentar */
+/* bintang CTA di pojok kanan atas agar tidak tertutup tombol */
+.cta .s2{top:22px;right:22px;bottom:auto}
+/* foto & bayangannya tidak terpotong */
+.hero{overflow:visible;padding-bottom:72px}
+/* judul "Langkah kami" ikut tertahan bersama tumpukan kartu.
+   margin-bottom = 260 (kartu) + 42 (offset kartu ke-4) + 16 (jarak): judul dan kartu lepas bersamaan */
+.story{--top:max(200px,calc(50vh - 95px));--top:max(200px,calc(50svh - 95px))}
+.story h2{position:sticky;top:calc(var(--top) - 112px);height:96px;margin:0 auto 318px;display:flex;align-items:flex-end;justify-content:center}
+.story .story-list{--top:inherit;margin-top:-294px}
