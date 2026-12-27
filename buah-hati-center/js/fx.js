@@ -61,6 +61,20 @@ export async function initFx() {
     gsap.to(el.children, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 60%", scrub: true } });
   });
 
+  // Teks isi menyala kata per kata mengikuti scroll
+  $$(".split-copy, .why-intro, .sec-head").filter((box) => !box.closest(".hscroll")).forEach((box) => {
+    const words = $$("p", box).filter((p) => !p.children.length).flatMap((p) => {
+      p.setAttribute("aria-label", p.textContent.trim());
+      p.replaceChildren(...p.textContent.trim().split(/\s+/).flatMap((w) => {
+        const el = document.createElement("span");
+        el.className = "fx-word"; el.textContent = w; el.setAttribute("aria-hidden", "true");
+        return [el, " "];
+      }));
+      return $$(".fx-word", p);
+    });
+    if (words.length) gsap.to(words, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: box, start: "top 75%", end: "bottom 55%", scrub: true } });
+  });
+
   // 6. Image reveal & masking
   $$(".art-frame, .why-art, .art-img").forEach((el) =>
     gsap.fromTo(el, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: 1.3, ease: "power2.out", clearProps: "clipPath", scrollTrigger: { trigger: el, start: "top 85%", once: true } }));
