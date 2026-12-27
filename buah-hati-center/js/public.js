@@ -27,7 +27,6 @@ const pages = {
       <h1>${c("hero_title")} <span class="mark">${c("hero_accent")}</span></h1>
       <p class="lead">${c("hero_text")}</p>
       <div class="hero-cta">${btn(c("hero_cta1_text"), c("hero_cta1_url"), "dark")}${btn(c("hero_cta2_text"), c("hero_cta2_url"), "ghost", false)}</div>
-      <dl class="stats">${[1, 2, 3].filter((n) => c(`stat${n}_num`)).map((n) => html`<div><dt>${c(`stat${n}_num`)}</dt><dd>${c(`stat${n}_label`)}</dd></div>`)}</dl>
     </div>
     <div class="hero-art">
       <figure class="polaroid p-left"><img src="${mu(c("hero_image2"))}" alt="" width="640" height="520"></figure>
