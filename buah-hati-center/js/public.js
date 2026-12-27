@@ -36,11 +36,11 @@ const pages = {
       <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
     </div></div></section>
 <section class="ask"><div class="wrap ask-grid">
-  <div><h2>${lang === "en" ? "What is your child working on?" : "Si kecil sedang butuh bantuan apa?"}</h2>
-  <p>${lang === "en" ? "Pick the closest one to see the related service." : "Pilih yang paling mendekati, lalu lihat layanan yang sesuai."}</p>
+  <div><h2>${lang === "ace" ? "Aneuk ubit teungoh peurelée bantuan peu?" : lang === "en" ? "What is your child working on?" : "Si kecil sedang butuh bantuan apa?"}</h2>
+  <p>${lang === "ace" ? "Pileh nyang paling toe, lheuh nyan kalon layanan nyang pah." : lang === "en" ? "Pick the closest one to see the related service." : "Pilih yang paling mendekati, lalu lihat layanan yang sesuai."}</p>
   <div class="ask-picks">${services.map((s, i) => html`<button type="button" class="pebble" aria-pressed="${i ? "false" : "true"}" data-ask="${i}">${(lang === "id" && ASK[s.slug]) || tx(s, "name")}</button>`)}</div></div>
   <div class="ask-answer" aria-live="polite">${services.map((s, i) => html`<article data-answer="${i}" ${i ? raw("hidden") : ""}><img src="${mu(s.image)}" alt="" loading="lazy" width="640" height="520"><h3>${tx(s, "name")}</h3><p>${tx(s, "short")}</p>
-    <div class="ask-cta"><a class="btn btn-dark" href="${waUrl("Halo Buah Hati Center, saya ingin bertanya tentang " + s.name + " untuk anak saya.")}" target="_blank" rel="noopener">${lang === "en" ? "Ask on WhatsApp" : "Tanya lewat WhatsApp"}</a><a class="more" href="${L("/services")}#${s.slug}">${t("learn_more")}</a></div></article>`)}</div>
+    <div class="ask-cta"><a class="btn btn-dark" href="${waUrl("Halo Buah Hati Center, saya ingin bertanya tentang " + s.name + " untuk anak saya.")}" target="_blank" rel="noopener">${lang === "ace" ? "Tanyong lewat WhatsApp" : lang === "en" ? "Ask on WhatsApp" : "Tanya lewat WhatsApp"}</a><a class="more" href="${L("/services")}#${s.slug}">${t("learn_more")}</a></div></article>`)}</div>
 </div></section>
 
 <section class="section"><div class="wrap panel panel-cream split">
@@ -55,7 +55,7 @@ const pages = {
   <div class="center mt">${btn(c("services_btn_text"), c("services_btn_url"), "ghost")}</div>
 </div></section>
 
-<section class="story"><div class="wrap"><h2>${lang === "en" ? "How we walk with your child" : "Langkah kami mendampingi si kecil"}</h2>
+<section class="story"><div class="wrap"><h2>${lang === "ace" ? "Langkah kamoe peudampéng aneuk ubit" : lang === "en" ? "How we walk with your child" : "Langkah kami mendampingi si kecil"}</h2>
   <ol class="story-list">${steps.map((s, i) => html`<li class="story-step"><span>${i + 1}</span><h3>${tx(s, "title")}</h3><p>${tx(s, "body")}</p></li>`)}</ol></div></section>
 
 <section class="section"><div class="wrap panel panel-mint">

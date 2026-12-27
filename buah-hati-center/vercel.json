@@ -19,16 +19,20 @@
    "destination": "/parent-guide.html"
   },
   {
+   "source": "/(en|ace)/contact",
+   "destination": "/contact.html"
+  },
+  {
    "source": "/(en|ace)/parent-guide/:slug",
-   "destination": "/article.html"
+   "destination": "/api/article?lang=$1&slug=:slug"
   },
   {
    "source": "/parent-guide/:slug",
-   "destination": "/article.html"
+   "destination": "/api/article?slug=:slug"
   },
   {
-   "source": "/(en|ace)/contact",
-   "destination": "/contact.html"
+   "source": "/sitemap.xml",
+   "destination": "/api/sitemap"
   }
  ],
  "headers": [

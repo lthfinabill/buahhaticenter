@@ -385,7 +385,7 @@ const SEO_PAGES = [["home", "Beranda", "/"], ["about", "Tentang", "/about"], ["s
 pages.seo = async () => {
   const rows = await db.from("settings").select("*"), V = Object.assign({}, SETTINGS_DEFAULTS);
   rows.forEach((r) => { V[r.key] = r.value; });
-  setPage("seo", "SEO", html`<button class="btn" type="button" data-act="sitemap">Unduh sitemap.xml</button><button class="btn primary" form="seof" type="submit">Simpan SEO</button>`, html`
+  setPage("seo", "SEO", html`<button class="btn primary" form="seof" type="submit">Simpan SEO</button>`, html`
 <form id="seof" class="stack" data-submit="saveSeo">
 <section class="card"><header class="card-head"><h2>Umum</h2></header><div class="fields">
 <label class="field wide"><span class="lbl">Alamat website</span><input name="site_url" type="url" value="${V.site_url}" placeholder="https://domain-anda.com"></label>
@@ -449,13 +449,6 @@ submits.savePassword = async (form) => {
 
 // ---------------------------------------------------------------- aksi (klik)
 const acts = {
-  async sitemap() {
-    const [s, arts] = await Promise.all([db.from("settings").select("*").eq("key", "site_url"), db.from("articles").select("slug,noindex").eq("status", "published").lte("published_at", today())]);
-    const base = ((s[0] || {}).value || location.origin).replace(/\/$/, "");
-    const urls = SEO_PAGES.map((p) => p[2]).concat(arts.filter((x) => !x.noindex).map((x) => "/parent-guide/" + x.slug));
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(base + u)}</loc></url>`).join("\n")}\n</urlset>\n`;
-    const el = document.createElement("a"); el.href = URL.createObjectURL(new Blob([xml], { type: "application/xml" })); el.download = "sitemap.xml"; el.click();
-  },
   async toggle(b) { const v = b.dataset.field === "status" ? b.dataset.val : b.dataset.val === "1"; await db.from(b.dataset.table).update({ [b.dataset.field]: v }).eq("id", b.dataset.id); render(); },
   async move(b) { const rows = await db.from(b.dataset.table).select("id,sort_order").order("sort_order").order("id"); await move(b.dataset.table, rows, +b.dataset.id, +b.dataset.dir); render(); },
   async "move-item"(b) { const { parts } = hashInfo(); const rows = await db.from("items").select("id,sort_order").eq("kind", parts[1]).order("sort_order").order("id"); await move("items", rows, +b.dataset.id, +b.dataset.dir); render(); },

@@ -1328,7 +1328,8 @@ export default {
     },
     "ace": {
      "title": "Tonggak Perkembangan Motorik Bayi 0-12 Buleuen",
-     "summary": "Gambaran umum watèe bayi biasa tengkurap, duek, merangkak, sampoe dong, ngon watèe peureulee konsultasi."
+     "summary": "Gambaran umum watèe bayi biasa tengkurap, duek, merangkak, sampoe dong, ngon watèe peureulee konsultasi.",
+     "body": "Tiep aneuk manyak na watée jih keudroe. Rentang di yup nyoe cit gambaran umum, kon target nyang harôh ta kejar.\n\n## Gambaran umum\n- **2-4 buleuen:** mulai jak angkat ulée watée teungkurap dan ikôt barang ngön mata.\n- **4-6 buleuen:** mulai meuguléng dan topang badan ngön jaroe.\n- **6-9 buleuen:** duek ngön atawa hana bantuan, mulai pinah teumpat.\n- **8-10 buleuen:** meurangkang atawa meungisô, tarék badan untôk dong.\n- **12-15 buleuen:** dong keudroe dan mulai langkah phôn.\n\n## Pajan sigoe jeut konsultasi\n- Aneuk manyak deuh that keujreung atawa leumoh that watée digendong.\n- Goh ék angkat ulée watée teungkurap bak umu 4 buleuen.\n- Sabé ngui sibeulah badan mantong.\n- Keumampuan nyang ka ék dipeubuet tibatiba gadôh.\n\n> Peucaya bak rasa droeneuh. Meunyo na nyang janggai, konsultasi leubèh awai leubèh gét nibak preh."
     }
    },
    "id": 1,
@@ -1363,7 +1364,8 @@ export default {
     },
     "ace": {
      "title": "5 Meuen Sederhana keu Latih Keseimbangan Aneuk",
-     "summary": "Meuen uroe-uroe ngon barang rumoh nyang seunang ngon aman keu latih keseimbangan."
+     "summary": "Meuen uroe-uroe ngon barang rumoh nyang seunang ngon aman keu latih keseimbangan.",
+     "body": "Keuseimbangan paling gét dilatih ngön meu-én. Peudampéng aneuk, peupasti teumpat meu-én hana barang tajam, dan peuiheut meunyo aneuk ka hék.\n\n## Limong boh peu-énan\n1. **Jak ateuh garéh lakban.** Peulikat lakban lurôh bak lantè, ajak aneuk jak lagee ateuh titi ubit.\n2. **Patung dong sibeulah gaki.** Watée musik piyôh, aneuk dong kong ngön sibeulah gaki diangkat.\n3. **Jak jingkét dan jak tumét.** Gantoe-gantoe lagee binatang: jingkét lagee jerapah, tumét lagee cagée.\n4. **Lempar tangkap bola leumiek.** Mulai nibak jarak toe, laju surôt bacut-bacut.\n5. **Jak ateuh bantai.** Susôn bantai bak lantè keu jalan rintangan nyang aman.\n\n## Tips\n- Peubuet 10-15 minét, padum-padum goe lam siminggu.\n- Puji usaha aneuk, kon hasé mantong.\n- Peutamah tingkat payah bacut-bacut.\n\n> Meunyo aneuk sering rhot atawa canggung that dibandéng ngön rakan saumu, gét dipeureksa lé fisioterapis."
     }
    },
    "id": 2,
@@ -1398,7 +1400,8 @@ export default {
     },
     "ace": {
      "title": "Watèe Aneuk Peureulee Geubawa u Fisioterapis?",
-     "summary": "Tanda-tanda nyang bek geutunda keu geukonsultasi, hana peugot ureuëng tuha panik."
+     "summary": "Tanda-tanda nyang bek geutunda keu geukonsultasi, hana peugot ureuëng tuha panik.",
+     "body": "Hana bandum beda bak perkembangan meuarti na masalah. Teuma na padum-padum tanda nyang layak dikonsultasi leubèh awai.\n\n## Tanda nyang peurelée dipeurhati\n- Telat ék tahap motorik dibandéng ngön rentang umum umu jih.\n- Postur atawa cara jak nyang deuh laén: jingkét sabé, gaki meulengkông that, badan singét.\n- Otot teurasa keujreung that atawa leumoh that.\n- Sering rhot, bagah hék, atawa hana tém meugerak.\n- Ulée aneuk manyak singét atawa ramphak bak sibeulah.\n\n## Peu nyang teujadi watée konsultasi phôn\nFisioterapis geumarit keuhai riwayat aneuk, geukalon cara jih meugerak sira meu-én, lheuh nyan geupeutrang hasé dan langkah nyang geusaran. Hana bandum aneuk peurelée terapi rutin; na nyang cukôp ngön panduan latihan di rumoh.\n\n> Konsultasi kon meuarti na nyang salah ngön aneuk droeneuh. Nyan cara untôk peupasti gobnyan jiteurimong dukungan nyang pah."
     }
    },
    "id": 3,
@@ -1433,7 +1436,8 @@ export default {
     },
     "ace": {
      "title": "Tummy Time: Pakon Peunteng ngon Cara Peuphon",
-     "summary": "Watèe tengkurap tulông bayi peukeuh takue, bahu, ngon punggong. Nyoe cara peuphon ngon aman."
+     "summary": "Watèe tengkurap tulông bayi peukeuh takue, bahu, ngon punggong. Nyoe cara peuphon ngon aman.",
+     "body": "Tummy time nakeuh watée aneuk manyak teungkurap saat jaga dan diawasi. Posisi nyoe latih otot takue, baho, dan rueng nyang singoh peurelée untôk meuguléng, duek, dan meurangkang.\n\n## Cara mulai\n1. Mulai yôh lahé, padum-padum minét tiep goe, padum-padum goe siuroe.\n2. Peuéh aneuk manyak bak teumpat nyang rata dan mangat, atawa ateuh dada droeneuh.\n3. Ajak marit dan peuduek peu-énan meuwarna di keue muka jih.\n4. Peutamah trép bacut-bacut seiréng aneuk manyak makén kong.\n\n## Meunyo aneuk manyak jiklik\n- Cuba watée gobnyan teunang dan goh lom baro lheuh mèe mom.\n- Mulai nibak teungkurap bak dada ureueng chik.\n- Bagi keu sesi paneuk.\n\n> Sabé awasi aneuk manyak watée tummy time dan bék peubuet watée gobnyan teungeut. Aneuk manyak éh tetap teulentang."
     }
    },
    "id": 4,
@@ -1468,7 +1472,8 @@ export default {
     },
     "ace": {
      "title": "Peue Nakeuh Fisioterapi Aneuk? Nyang Peureulee Teupeu Ureuëng Tuha",
-     "summary": "Peunjeulaih sederhana bab peue nyang geukeureuja fisioterapis aneuk, soe nyang geutulông, ngon pakriban sesi."
+     "summary": "Peunjeulaih sederhana bab peue nyang geukeureuja fisioterapis aneuk, soe nyang geutulông, ngon pakriban sesi.",
+     "body": "Fisioterapi aneuk nakeuh layanan keuséhatan nyang bantu aneuk peukeumang, peupulih, dan jaga keumampuan gerak. Caranya meulalui meu-én mangat aneuk seunang dan seumangat.\n\n## Soe nyang jeut dibantu\n- Aneuk manyak nyang telat motorik atawa takue singét.\n- Aneuk nyang na gangguan saraf lagee cerebral palsy.\n- Aneuk nyang na masalah postur, gaki, atawa koordinasi.\n- Aneuk lheuh cedera atawa operasi.\n\n## Pakriban sesi jih\nSesi biasa jih 45-60 minét, asoe jih asesmen, meu-én nyang teuarah, dan diskusi ngön ureueng chik. Droeneuh geujok latihan mudah untôk dipeubuet di rumoh, sabab kemajuan paling rayek teujadi meulalui kebiasaan siuroe-uroe.\n\n> Peran ureueng chik nyan kunci. Fisioterapis geupeudeuh cara jih, rumoh nakeuh teumpat latihan nyang sibeutôi."
     }
    },
    "id": 5,
@@ -1503,7 +1508,8 @@ export default {
     },
     "ace": {
      "title": "Tah Sikula ngon Postur Aneuk: Panduan Praktis",
-     "summary": "Cara pileh ngon pake tah sikula mangat punggong aneuk teuma nyaman."
+     "summary": "Cara pileh ngon pake tah sikula mangat punggong aneuk teuma nyaman.",
+     "body": "Tah nyang brat that atawa salah ta ngui jeut peubungkôk aneuk dan bagah sakét. Padum-padum kebiasaan mudah that meubantu.\n\n## Pileh tah\n- Pileh tah nyang tali baho jih luwah dan leumiek, na penyangga rueng.\n- Ukuran tah bék leubèh luwah nibak rueng aneuk.\n- Utamakan bahan nyang hampông.\n\n## Cara ngui\n1. Ngui **dua** boh tali baho, bék sangkôt bak sibeulah mantong.\n2. Atô tali mangat tah rap ngön rueng, bék meugantung miyup that.\n3. Peuduek barang brat paling toe ngön rueng.\n\n## Padum brat jih?\nPanduan umum nyang sering dingui: hana leubèh nibak 10-15% brat badan aneuk. Peureksa asoe tah sigoe-sigoe dan peuteubiet nyang hana peurelée.\n\n> Meunyo aneuk sering keluh sakét rueng atawa baho deuh hana sama manyang, konsultasi bak tenaga keuséhatan."
     }
    },
    "id": 6,
