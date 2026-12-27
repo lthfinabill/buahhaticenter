@@ -1,6 +1,7 @@
 // Menggambar halaman publik dari data Supabase.
 import * as K from "/js/core.js";
 import { initFx } from "/js/fx.js";
+import { initPuzzle } from "/js/notfound.js";
 const { db, auth, lang, L, t, tx, c, S, html, raw, out, esc, icon, mu, tcat, lines, md, eyebrow, btn, svcCard, artCard, fmtDate, readMinutes, hours, waUrl, setMeta, shell, notice, qs, COLORS, configured } = K;
 
 const { mapEmbed, mapLink } = K;
@@ -203,7 +204,13 @@ ${related.length ? html`<section class="section tight"><div class="wrap"><h2 cla
 
   async notfound() {
     setMeta({ title: t("nf_title"), noindex: true });
-    return ["", html`<section class="page-hero compact"><div class="blob b2"></div><div class="wrap center"><p class="err-code">404</p><h1>${t("nf_title")}</h1><p class="lead">${t("nf_text")}</p><a class="btn btn-dark" href="${L("/")}">${t("go_home")}${icon("arrow")}</a></div></section>`];
+    const en = lang === "en";
+    return ["", html`<section class="nf"><div class="wrap nf-grid">
+  <div><p class="nf-code">404</p><h1>${en ? "Peekaboo! This page is hiding" : "Cilukba! Halamannya sedang sembunyi"}</h1>
+  <p class="lead">${en ? "The link may be wrong or the page has moved. Play a little, or go straight to where you need." : "Mungkin tautannya keliru atau halamannya sudah pindah. Main sebentar, atau langsung ke halaman yang Bunda dan Ayah cari."}</p>
+  <div class="nf-links"><a class="btn btn-dark" href="${L("/")}">${t("go_home")}</a><a class="btn btn-ghost" href="${L("/services")}">${t("nav_services")}</a><a class="btn btn-ghost" href="${L("/contact")}">${t("nav_contact")}</a></div></div>
+  <div class="nf-play"><h2>${en ? "Help put the heart back together" : "Bantu susun hatinya lagi"}</h2><div class="nf-board"></div><p class="nf-status" role="status">${en ? "Drag or tap each piece." : "Geser atau ketuk tiap potongan."}</p></div>
+</div></section>`];
   },
 };
 
@@ -284,6 +291,7 @@ async function submitBooking(e) {
     const [nav, main] = await (pages[page] || pages.notfound)();
     shell(nav, main);
     behaviours();
+    initPuzzle(lang === "en");
     initFx();
   } catch (e) {
     console.error(e);
