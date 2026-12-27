@@ -548,7 +548,7 @@ html.smooth{scroll-behavior:auto!important}
 .reveal,.reveal.in{opacity:1;transform:none}
 .reveal:not(.settled){transition:none}
 html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
-.fx-word{opacity:.15}
+.fx-word{opacity:.5}
 .story{padding:88px 0;overflow:hidden}
 .story h2{text-align:center;font-size:clamp(1.7rem,3.5vw,2.6rem)}
 .story-bar{height:8px;border-radius:9px;background:var(--line);max-width:640px;margin:24px auto}

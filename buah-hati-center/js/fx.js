@@ -72,7 +72,7 @@ export async function initFx() {
       }));
       return $$(".fx-word", p);
     });
-    if (words.length) gsap.to(words, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: box, start: "top 75%", end: "bottom 55%", scrub: true } });
+    if (words.length) gsap.to(words, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: box, start: "top 90%", end: "bottom 75%", scrub: true } });
   });
 
   // 6. Image reveal & masking
