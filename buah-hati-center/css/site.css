@@ -556,10 +556,6 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
 .story-step{background:#FDDA7B;border-radius:44px;padding:36px;text-align:center}
 .story-step:nth-child(2n){background:#FAA67E}.story-step:nth-child(3n){background:#BCD8DC}
 .story-step span{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#FBF5E6;font-weight:700}
-.story.is-pinned{min-height:100vh;display:flex;align-items:center;padding:96px 0 32px}
-.story.is-pinned .wrap{width:100%}
-.story.is-pinned .story-list{display:grid;grid-template-areas:"s"}
-.story.is-pinned .story-step{grid-area:s}
 .hscroll.is-pinned{min-height:100vh;overflow:hidden;display:flex;align-items:center;padding:90px 0 24px}
 .hscroll.is-pinned .wrap{width:100%}
 .hscroll.is-pinned .svc-grid{display:flex;width:max-content}
@@ -640,14 +636,11 @@ h3{font-size:var(--fs-h3);line-height:1.3}
 
 /* HP: efek scroll sama dengan desktop */
 @media (max-width:600px){
-  .hscroll.is-pinned,.story.is-pinned{min-height:100vh;min-height:100svh;padding:76px 0 20px}
   .hscroll.is-pinned .wrap{width:calc(100% - 32px)}
   .hscroll.is-pinned .svc-grid{gap:14px}
   .hscroll.is-pinned .svc-card{width:min(78vw,320px)}
   .hscroll.is-pinned .svc-card img{height:20svh;max-height:20svh}
   .hscroll.is-pinned .sec-head{margin-bottom:14px}
-  .story.is-pinned .story-step{padding:28px 22px;border-radius:32px}
-  .story.is-pinned .wrap{width:calc(100% - 32px)}
 }
 /* HP: footer ringkas */
 @media (max-width:600px){
@@ -679,22 +672,22 @@ h3{font-size:var(--fs-h3);line-height:1.3}
   .nav .brand-text small{display:block;font-size:.66rem;letter-spacing:.01em;white-space:nowrap}
 }
 
-/* layar transisi antar halaman */
-body::before,body::after{content:"";position:fixed;z-index:9999;pointer-events:none;transition:opacity .25s ease,visibility .25s}
-body::before{inset:0;background:var(--cream)}
-body::after{left:50%;top:50%;width:64px;height:64px;margin:-32px;background:url(/assets/img/logo-mark.svg) center/contain no-repeat;animation:denyut 1s ease-in-out infinite alternate}
-html.ready body::before,html.ready body::after{opacity:0;visibility:hidden}
-html:not(.ready) body::before,html:not(.ready) body::after{animation:denyut 1s ease-in-out infinite alternate,menyerah 0s 8s forwards}
-html:not(.ready) body::before{animation:menyerah 0s 8s forwards}
-@keyframes denyut{to{transform:scale(1.12)}}
-@keyframes menyerah{to{visibility:hidden}}
-
 /* HP: huruf lebih kecil */
 @media (max-width:600px){
-  html{font-size:90%}
+  html{font-size:94%}
   :root{--fs-display:1.75rem;--fs-h2:1.45rem;--fs-h3:1.1rem;--fs-lead:1rem;--fs-body:.95rem;--fs-small:.85rem;--fs-label:.78rem}
   h1,.hero h1{font-size:var(--fs-display)}
   h2,.story h2,.svc-row-body h2{font-size:var(--fs-h2)}
   h3{font-size:var(--fs-h3)}
   input,select,textarea{font-size:16px}
 }
+
+/* langkah pendampingan: kartu menumpuk (CSS murni) */
+.story{overflow:visible}
+.story-list{display:block;margin-top:28px}
+.story-step{position:sticky;top:104px;min-height:260px;margin-bottom:16vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 -10px 30px -18px rgba(35,68,76,.35)}
+.story-step:nth-child(2){top:120px}.story-step:nth-child(3){top:136px}.story-step:nth-child(4){top:152px}.story-step:nth-child(5){top:168px}.story-step:nth-child(n+6){top:184px}
+.story-step:last-child{margin-bottom:0}
+@media (max-width:600px){.story{padding:56px 0}.story-step{padding:28px 22px;border-radius:32px;min-height:230px;top:88px}
+  .story-step:nth-child(2){top:102px}.story-step:nth-child(3){top:116px}.story-step:nth-child(4){top:130px}.story-step:nth-child(5){top:144px}.story-step:nth-child(n+6){top:158px}
+  .nav{backdrop-filter:none;-webkit-backdrop-filter:none}}

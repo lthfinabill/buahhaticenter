@@ -83,11 +83,16 @@ class Q {
     const url = `${BASE}/rest/v1/${this.t}?${this.p}`;
     const h = await headers(Object.assign({}, this.body ? { "Content-Type": "application/json" } : {}, this.h));
     if (this.one) h.Accept = "application/vnd.pgrst.object+json";
+    // pengunjung: simpan hasil baca 60 detik agar pindah halaman langsung tampil
+    const key = this.m === "GET" && !session && !location.pathname.startsWith("/admin") ? "bh:" + url + this.one : null;
+    if (key) try { const [at, data] = JSON.parse(sessionStorage.getItem(key)); if (Date.now() - at < 60000) return data; } catch (e) {}
     const r = await fetch(url, { method: this.m, headers: h, body: this.body ? JSON.stringify(this.body) : undefined });
     if (!r.ok) throw await fail(r);
     if (r.status === 204) return null;
     const txt = await r.text();
-    return txt ? JSON.parse(txt) : null;
+    const out = txt ? JSON.parse(txt) : null;
+    if (key) try { sessionStorage.setItem(key, JSON.stringify([Date.now(), out])); } catch (e) {}
+    return out;
   }
 }
 export const db = {

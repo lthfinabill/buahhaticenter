@@ -1,5 +1,5 @@
 // Situs publik memakai Supabase bila sudah terisi; bila belum/gagal, memakai data.js. Admin selalu Supabase.
-import D from "/js/data.js";
+let D;   // data bawaan, hanya diunduh bila Supabase belum siap
 import * as sb from "/js/db.supabase.js";
 class Q {
   constructor(t) { this.r = [...(D[t] || [])]; this.o = []; this.one = false; }
@@ -31,6 +31,7 @@ else if (!isAdmin && sb.configured) {
     if (live) try { sessionStorage.setItem("bh-live", "1"); } catch (e) {}
   } catch (e) {}
 }
+if (!live) D = (await import("/js/data.js")).default;
 export const configured = isAdmin ? sb.configured : true;
 export const auth = sb.auth;
 export const db = live ? sb.db : { from: (t) => new Q(t) };
