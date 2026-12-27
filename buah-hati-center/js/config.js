@@ -5,7 +5,7 @@
 //    - anon public key  -> SUPABASE_ANON_KEY   (aman ditaruh di sini; BUKAN service_role!)
 // =====================================================================
 export const SUPABASE_URL = "https://cmqkzdakiffdaaikwdac.supabase.co";
-export const SUPABASE_ANON_KEY = "GANTI-DENGAN-PUBLISHABLE-KEY";
+export const SUPABASE_ANON_KEY = "sb_publishable_LjNQxgN4giSBfs7fAAXHDQ_TNXn-Lbv";
 
 // =====================================================================
 //  TAMPILAN & KONTAK (opsional, bisa diubah kapan saja)
