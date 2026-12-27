@@ -281,6 +281,18 @@ async function submitBooking(e) {
   window.open(url, "_blank", "noopener");
 }
 
+// perpindahan halaman: tutup halus dulu, baru pindah
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || u.pathname.startsWith("/admin") || (u.pathname === location.pathname && u.search === location.search)) return;
+  e.preventDefault();
+  document.documentElement.classList.remove("ready");
+  setTimeout(() => { location.href = u.href; }, 220);
+});
+addEventListener("pageshow", (e) => { if (e.persisted) document.documentElement.classList.add("ready"); });   // tombol "kembali"
+
 // ===================================================== JALANKAN
 (async () => {
   if (!configured) {
@@ -297,4 +309,4 @@ async function submitBooking(e) {
     console.error(e);
     notice("Maaf, data belum bisa dimuat", `Silakan muat ulang halaman. Jika Anda pemilik situs: pastikan SQL <code>supabase/setup.sql</code> sudah dijalankan dan isi <code>js/config.js</code> benar.<br><small>${esc(e.message || e)}</small>`);
   }
-})();
+})().finally(() => document.documentElement.classList.add("ready"));

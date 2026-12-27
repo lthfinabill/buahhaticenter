@@ -20,11 +20,15 @@ class Q {
 }
 const isAdmin = location.pathname.startsWith("/admin");
 let live = isAdmin;
-if (!isAdmin && sb.configured) {
+let cached = false;   // cek sekali per sesi agar pindah halaman lebih cepat
+try { cached = sessionStorage.getItem("bh-live") === "1"; } catch (e) {}
+if (cached) live = true;
+else if (!isAdmin && sb.configured) {
   try {
     const q = Promise.all([sb.db.from("content").select("key").limit(1), sb.db.from("articles").select("author").limit(1)]);   // gagal bila setup.sql baru belum dijalankan
     const [r] = await Promise.race([q, new Promise((_, no) => setTimeout(no, 3000))]);
     live = r.length > 0;
+    if (live) try { sessionStorage.setItem("bh-live", "1"); } catch (e) {}
   } catch (e) {}
 }
 export const configured = isAdmin ? sb.configured : true;
