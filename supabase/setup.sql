@@ -9,7 +9,7 @@
 
 -- 1) DAFTAR ADMIN ------------------------------------------------------
 create table if not exists admins (email text primary key);
-insert into admins (email) values ('GANTI-DENGAN-EMAIL-ADMIN@contoh.com') on conflict do nothing;
+insert into admins (email) values ('luthfinabilramadhan@gmail.com'), ('adminbuahhati@gmail.com') on conflict do nothing;
 alter table admins enable row level security;   -- tanpa policy = tidak bisa dibaca lewat API publik
 
 create or replace function is_admin() returns boolean
