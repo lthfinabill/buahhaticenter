@@ -18,6 +18,7 @@ export async function initFx() {
   } catch (e) { return; }
   const { gsap, ScrollTrigger, Lenis } = window;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });   // bilah alamat HP tidak membuat efek melompat
 
   // 1. Smooth scrolling
   const lenis = new Lenis({ lerp: 0.09, anchors: true });
@@ -27,7 +28,7 @@ export async function initFx() {
 
   // Pin dibuat lebih dulu, urut dari atas, agar posisi efek di bawahnya akurat
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 900px) and (min-height: 620px)", () => {
+  mm.add("(min-height: 500px)", () => {   // HP dan desktop sama
     const made = [];
     // 3. Horizontal scrolling (layanan)
     const h = document.querySelector(".hscroll"), track = h && h.querySelector(".svc-grid");
