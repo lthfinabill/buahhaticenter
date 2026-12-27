@@ -142,7 +142,7 @@ export function setMeta({ title, desc, image, noindex, author }) {
 // ---------- kerangka halaman: navbar + footer + tombol WhatsApp
 const NAV = [["home", "/", "nav_home"], ["about", "/about", "nav_about"], ["services", "/services", "nav_services"], ["guide", "/parent-guide", "nav_guide"], ["contact", "/contact", "nav_contact"]];
 const mark = (bg, accent) => `<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="${bg}"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#FFD83D" stroke-width="2.2"/><path d="M20 28.5c-5.2-3.4-7.6-6.2-7.6-9a4.1 4.1 0 0 1 7.6-2 4.1 4.1 0 0 1 7.6 2c0 2.8-2.4 5.6-7.6 9z" fill="${accent}"/></svg>`;
-const brandInner = (light) => raw((LOGO_URL ? `<span class="brand-logo-box"><img class="brand-logo" src="${esc(LOGO_URL)}" alt="${esc(S.site_name)}" decoding="async">${mark(light ? "#F7F4E9" : "#2455E8", "#FF7043")}</span>` : mark(light ? "#F7F4E9" : "#2455E8", "#FF7043")) + (LOGO_SHOW_TEXT || !LOGO_URL ? `<span class="brand-text"><b>${esc(S.site_name)}</b><small>${esc(S.site_tagline)}</small></span>` : ""));
+const brandInner = (light) => raw((LOGO_URL ? `<span class="brand-logo-box"><img class="brand-logo" src="${esc(LOGO_URL)}" alt="${esc(S.site_name)}" width="46" height="46" decoding="async">${mark(light ? "#F7F4E9" : "#2455E8", "#FF7043")}</span>` : mark(light ? "#F7F4E9" : "#2455E8", "#FF7043")) + (LOGO_SHOW_TEXT || !LOGO_URL ? `<span class="brand-text"><b>${esc(S.site_name)}</b><small>${esc(S.site_tagline)}</small></span>` : ""));
 export function shell(nav, main) {
   const hdr = html`<a class="skip" href="#main">${t("skip")}</a>
 <header class="nav-wrap"><nav class="nav" aria-label="Main">
@@ -165,9 +165,9 @@ export function shell(nav, main) {
     <div><a class="brand brand-light" href="${L("/")}">${brandInner(true)}</a>
       <p class="foot-text">${c("footer_text")}</p>
       <div class="socials">${["instagram", "facebook", "tiktok", "youtube"].filter((k) => S[k]).map((k) => html`<a href="${S[k]}" target="_blank" rel="noopener" aria-label="${k}">${icon(k)}</a>`)}</div></div>
-    <div><h4>${t("menu")}</h4><ul>${NAV.map(([, p, lb]) => html`<li><a href="${L(p)}">${t(lb)}</a></li>`)}</ul></div>
-    <div><h4>${t("hours_h")}</h4><ul class="hours">${hours().map(([d, h]) => html`<li><span>${d}</span><b>${h}</b></li>`)}</ul></div>
-    <div><h4>${t("nav_contact")}</h4><ul class="contact-list"><li>${icon("map")}<span>${S.address}</span></li><li>${icon("phone")}<span>${phoneLinks()}</span></li>${S.email ? html`<li>${icon("mail")}<a href="mailto:${S.email}">${S.email}</a></li>` : ""}</ul></div>
+    <div><h4 aria-level="2">${t("menu")}</h4><ul>${NAV.map(([, p, lb]) => html`<li><a href="${L(p)}">${t(lb)}</a></li>`)}</ul></div>
+    <div><h4 aria-level="2">${t("hours_h")}</h4><ul class="hours">${hours().map(([d, h]) => html`<li><span>${d}</span><b>${h}</b></li>`)}</ul></div>
+    <div><h4 aria-level="2">${t("nav_contact")}</h4><ul class="contact-list"><li>${icon("map")}<span>${S.address}</span></li><li>${icon("phone")}<span>${phoneLinks()}</span></li>${S.email ? html`<li>${icon("mail")}<a href="mailto:${S.email}">${S.email}</a></li>` : ""}</ul></div>
   </div>
   <p class="foot-big" aria-hidden="true">${c("footer_big")}</p>
   <p class="foot-copy">© ${new Date().getFullYear()} ${S.site_name}. ${c("footer_copy")}</p></div></footer>`;

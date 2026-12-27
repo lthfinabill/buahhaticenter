@@ -10,7 +10,8 @@ export async function initFx() {
     $$("[data-answer]").forEach((x) => (x.hidden = x.dataset.answer !== b.dataset.ask));
     window.ScrollTrigger?.refresh();
   });
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // GSAP hanya diunduh di halaman yang memakainya (Beranda); halaman lain tampil langsung
+  if (!document.querySelector(".hscroll") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
     await load("gsap@3.12.5/dist/gsap.min.js");
     await load("gsap@3.12.5/dist/ScrollTrigger.min.js");
@@ -53,14 +54,6 @@ export async function initFx() {
     });
     if (words.length) gsap.to(words, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: box, start: "top 90%", end: "bottom 75%", scrub: true } });
   });
-
-  // 7. Staggered animation
-  const items = $$(".why-item, .art-card, main .reveal").filter((el) => !el.closest(".hscroll, .story"));
-  const uniq = [...new Set(items)];
-  if (uniq.length) {
-    gsap.set(uniq, { autoAlpha: 0, y: 44 });
-    ScrollTrigger.batch(uniq, { start: "top 92%", once: true, onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.12, ease: "back.out(1.4)", overwrite: true }) });
-  }
 
   addEventListener("load", () => ScrollTrigger.refresh());
   ScrollTrigger.refresh();

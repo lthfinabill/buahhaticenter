@@ -25,7 +25,8 @@ try { cached = sessionStorage.getItem("bh-live") === "1"; } catch (e) {}
 if (cached) live = true;
 else if (!isAdmin && sb.configured) {
   try {
-    const q = Promise.all([sb.db.from("content").select("key").limit(1), sb.db.from("articles").select("author").limit(1)]);   // gagal bila setup.sql baru belum dijalankan
+    // permintaan yang sama dipakai ulang oleh loadBase (tersimpan 60 detik), jadi tidak ada bolak-balik tambahan
+    const q = Promise.all([sb.db.from("content").select("*"), sb.db.from("articles").select("author").limit(1), sb.db.from("settings").select("*")]);   // gagal bila setup.sql baru belum dijalankan
     const [r] = await Promise.race([q, new Promise((_, no) => setTimeout(no, 3000))]);
     live = r.length > 0;
     if (live) try { sessionStorage.setItem("bh-live", "1"); } catch (e) {}
