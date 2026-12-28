@@ -10,8 +10,9 @@ export async function initFx() {
     $$("[data-answer]").forEach((x) => (x.hidden = x.dataset.answer !== b.dataset.ask));
     window.ScrollTrigger?.refresh();
   });
-  // GSAP hanya diunduh bila halaman punya elemen yang memakainya
-  if (!document.querySelector(".hscroll, .split-copy, .why-intro, .sec-head, main h2") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  textFx();
+  // GSAP hanya diunduh di halaman yang punya geser menyamping
+  if (!document.querySelector(".hscroll") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
     await load("gsap.min.js");
     await load("ScrollTrigger.min.js");
@@ -32,25 +33,6 @@ export async function initFx() {
       gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: h, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
     }
     return () => made.forEach((el) => el.classList.remove("is-pinned"));
-  });
-
-  // 5. Text reveal
-  $$("main h2").filter((el) => !el.children.length && !el.closest(".hscroll, .story, .form-card")).forEach((el) => {
-    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="fx-word">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join(" ");
-    gsap.to(el.children, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 60%", scrub: true } });
-  });
-
-  // Teks isi menyala kata per kata mengikuti scroll
-  $$(".split-copy, .why-intro, .sec-head").filter((box) => !box.closest(".hscroll")).forEach((box) => {
-    const words = $$("p", box).filter((p) => !p.children.length).flatMap((p) => {
-      p.replaceChildren(...p.textContent.trim().split(/\s+/).flatMap((w) => {
-        const el = document.createElement("span");
-        el.className = "fx-word"; el.textContent = w;
-        return [el, " "];
-      }));
-      return $$(".fx-word", p);
-    });
-    if (words.length) gsap.to(words, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: box, start: "top 90%", end: "bottom 75%", scrub: true } });
   });
 
   addEventListener("load", () => ScrollTrigger.refresh());
@@ -79,3 +61,14 @@ function progressBar() {
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(f); } }, { passive: true }); f();
 }
 
+
+// ---------- efek teks: garis stabilo di bawah judul, teks isi naik halus (tanpa library, teks tidak pernah disembunyikan)
+function textFx() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const heads = $$("main h2").filter((el) => !el.children.length && !el.closest(".hscroll, .story, .form-card, .art-card, dialog"));
+  heads.forEach((el) => { const m = document.createElement("span"); m.className = "fx-mark"; m.textContent = el.textContent.trim(); el.replaceChildren(m); });
+  const texts = $$(".split-copy p, .why-intro p, .sec-head p, .page-hero .lead, .svc-row-body p, .cta p").filter((el) => !el.closest(".hscroll"));
+  texts.forEach((el) => el.classList.add("fx-up"));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("fx-on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  [...heads.map((h) => h.firstChild), ...texts].forEach((el) => io.observe(el));
+}
