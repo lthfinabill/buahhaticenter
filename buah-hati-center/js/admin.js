@@ -59,7 +59,7 @@ async function move(table, rows, id, dir) {
 const nextOrder = (rows) => rows.reduce((m, r) => Math.max(m, r.sort_order + 1), 0);
 
 // ---------------------------------------------------------------- kerangka
-const NAVS = [["overview", "Overview", "grid"], ["content", "Website Content", "edit"], ["therapists", "Therapists", "users"], ["services", "Services", "heart"], ["articles", "Parent Guide / Articles", "book"], ["media", "Media Library", "image"], ["seo", "SEO", "gear"], ["settings", "Website Settings", "gear"]];
+const NAVS = [["overview", "Overview", "grid"], ["content", "Website Content", "edit"], ["therapists", "Therapists", "users"], ["services", "Services", "heart"], ["articles", "Panduan Orangtua / Artikel", "book"], ["media", "Media Library", "image"], ["seo", "SEO", "gear"], ["settings", "Website Settings", "gear"]];
 const NAVIC = {
   grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
   edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
@@ -289,7 +289,7 @@ pages.articles = async (p) => {
   const st = p.q.get("status") || "";
   const [all, cats] = await Promise.all([db.from("articles").select("id,slug,title,author,image,status,published_at,category_id").order("published_at", { ascending: false }).order("id", { ascending: false }), db.from("categories").select("*").order("name")]);
   const rows = st ? all.filter((a) => a.status === st) : all, cn = Object.fromEntries(cats.map((c) => [c.id, c.name]));
-  setPage("articles", "Parent Guide / Articles", html`<a class="btn primary" href="#/articles/new">+ Artikel baru</a>`, html`
+  setPage("articles", "Panduan Orangtua / Artikel", html`<a class="btn primary" href="#/articles/new">+ Artikel baru</a>`, html`
 <div class="pagetabs"><a href="#/articles" class="${!st ? "on" : ""}">Semua</a><a href="#/articles?status=published" class="${st === "published" ? "on" : ""}">Terbit</a><a href="#/articles?status=draft" class="${st === "draft" ? "on" : ""}">Draft</a></div>
 <div class="cards-list">${rows.map((r) => html`<article class="row-card ${r.status !== "published" ? "off" : ""}"><img src="${mu(r.image)}" alt="" class="thumb-sm"><div class="grow"><b>${r.title}</b><small class="muted">${cn[r.category_id] || "Tanpa kategori"} · ${r.author || "Tanpa penulis"} · ${r.published_at}${r.status === "published" && r.published_at > today() ? html` · <em>terjadwal</em>` : ""}</small></div>
 <button class="pill ${r.status}" data-act="toggle" data-table="articles" data-field="status" data-id="${r.id}" data-val="${r.status === "published" ? "draft" : "published"}" title="Klik untuk ubah status">${r.status === "published" ? "Published" : "Draft"}</button>

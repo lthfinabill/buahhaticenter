@@ -79,50 +79,8 @@ export const CONTENT_PAGES = [
       "label": "Keterangan di bawah gambar utama",
       "type": "text",
       "def": "Terapi yang aman dan nyaman"
-     },
-     {
-      "key": "stat1_num",
-      "label": "Angka 1",
-      "type": "text",
-      "def": "2"
-     },
-     {
-      "key": "stat1_label",
-      "label": "Label angka 1",
-      "type": "text",
-      "def": "fisioterapis anak"
-     },
-     {
-      "key": "stat2_num",
-      "label": "Angka 2",
-      "type": "text",
-      "def": "7"
-     },
-     {
-      "key": "stat2_label",
-      "label": "Label angka 2",
-      "type": "text",
-      "def": "layanan terapi"
-     },
-     {
-      "key": "stat3_num",
-      "label": "Angka 3",
-      "type": "text",
-      "def": ""
-     },
-     {
-      "key": "stat3_label",
-      "label": "Label angka 3",
-      "type": "text",
-      "def": ""
-     },
-     {
-      "key": "marquee",
-      "label": "Teks berjalan (pisahkan dengan koma)",
-      "type": "text",
-      "def": "Motorik, Tumbuh kembang, Postur, Kelainan bawaan, Makan & menelan, Massage bayi, Batuk pilek, Fungsi gerak"
      }
-    ]
+     ]
    },
    {
     "title": "About the Therapist",
@@ -242,13 +200,13 @@ export const CONTENT_PAGES = [
     ]
    },
    {
-    "title": "Parent Guide",
+    "title": "Panduan Orangtua",
     "fields": [
      {
       "key": "guide_eyebrow",
       "label": "Label kecil",
       "type": "text",
-      "def": "Parent Guide"
+      "def": "Panduan Orangtua"
      },
      {
       "key": "guide_title",
@@ -480,17 +438,17 @@ export const CONTENT_PAGES = [
  },
  {
   "key": "guide",
-  "label": "Parent Guide",
+  "label": "Panduan Orangtua",
   "path": "/parent-guide",
   "sections": [
    {
-    "title": "Halaman Parent Guide",
+    "title": "Halaman Panduan Orangtua",
     "fields": [
      {
       "key": "pg_eyebrow",
       "label": "Label kecil",
       "type": "text",
-      "def": "Parent Guide"
+      "def": "Panduan Orangtua"
      },
      {
       "key": "pg_title",
@@ -545,14 +503,8 @@ export const CONTENT_PAGES = [
       "label": "Judul formulir",
       "type": "text",
       "def": "Booking / konsultasi"
-     },
-     {
-      "key": "bk_text",
-      "label": "Deskripsi formulir",
-      "type": "area",
-      "def": "Isi data singkat di bawah. Setelah terkirim, Anda bisa melanjutkan ke WhatsApp untuk konfirmasi jadwal."
      }
-    ]
+     ]
    }
   ]
  },
@@ -785,13 +737,6 @@ export const CONTENT_DEFAULTS = {
  "hero_image2": "",
  "hero_image3": "",
  "hero_caption": "Terapi yang aman dan nyaman",
- "stat1_num": "2",
- "stat1_label": "fisioterapis anak",
- "stat2_num": "7",
- "stat2_label": "layanan terapi",
- "stat3_num": "",
- "stat3_label": "",
- "marquee": "Motorik, Tumbuh kembang, Postur, Kelainan bawaan, Makan & menelan, Massage bayi, Batuk pilek, Fungsi gerak",
  "about_eyebrow": "Tentang Buah Hati Center",
  "about_title": "Klinik fisioterapi yang fokus pada anak",
  "about_text": "Buah Hati Center memberikan layanan fisioterapi khusus anak yang berfokus pada optimalisasi tumbuh kembang, kemampuan motorik, pemulihan fungsi gerak, serta menjaga kesehatan dan kenyamanan anak melalui terapi yang aman dan nyaman.",
@@ -848,7 +793,6 @@ export const CONTENT_DEFAULTS = {
  "ct_title": "Hubungi Buah Hati Center",
  "ct_text": "Hubungi kami lewat WhatsApp untuk konsultasi dan info lebih lanjut, atau isi formulir booking dan kami akan menghubungi Anda.",
  "bk_title": "Booking / konsultasi",
- "bk_text": "Isi data singkat di bawah. Setelah terkirim, Anda bisa melanjutkan ke WhatsApp untuk konfirmasi jadwal.",
  "footer_text": "Layanan fisioterapi khusus anak di Banda Aceh, dengan terapi yang aman dan nyaman.",
  "footer_big": "Buah Hati Center",
  "footer_copy": "Seluruh hak cipta dilindungi."
