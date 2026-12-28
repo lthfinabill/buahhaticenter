@@ -531,3 +531,36 @@ async function start() {
   layout(); render();
 }
 start();
+
+// ---- seret & lepas untuk mengurutkan (mouse dan sentuh); tombol panah tetap bisa dipakai
+const rowOf = (el) => el.closest(".row-card, .row-item");
+document.addEventListener("click", (e) => { if (e.target.closest(".grip")) e.preventDefault(); });   // jangan membuka/menutup item
+document.addEventListener("pointerdown", (e) => {
+  const grip = e.target.closest(".grip"), row = grip && rowOf(grip);
+  if (!row || e.button) return;
+  e.preventDefault();
+  const list = row.parentElement, rows = () => [...list.children].filter((x) => x.matches(".row-card, .row-item"));
+  const before = rows(), idOf = (x) => +x.querySelector("[data-dir]").dataset.id;
+  let y = e.clientY;
+  row.classList.add("dragging");
+  // baris yang diseret tetap di tempatnya di DOM; tetangganya yang dipindahkan melewatinya
+  const place = () => {
+    for (let p; (p = row.previousElementSibling) && before.includes(p) && y < p.getBoundingClientRect().top + p.offsetHeight / 2; ) row.after(p);
+    for (let n; (n = row.nextElementSibling) && before.includes(n) && y > n.getBoundingClientRect().top + n.offsetHeight / 2; ) row.before(n);
+  };
+  const scroll = setInterval(() => { const d = y < 90 ? -12 : y > innerHeight - 70 ? 12 : 0; if (d) { window.scrollBy({ top: d, behavior: "instant" }); place(); } }, 16);
+  const onMove = (ev) => { y = ev.clientY; place(); };
+  const onEnd = (ev) => {
+    clearInterval(scroll); row.classList.remove("dragging");
+    removeEventListener("pointermove", onMove); removeEventListener("pointerup", onEnd); removeEventListener("pointercancel", onEnd);
+    const after = rows();
+    if (ev.type === "pointercancel" || after.every((x, i) => x === before[i])) { if (ev.type === "pointercancel") render(); return; }
+    guard(async () => {
+      const table = row.querySelector("[data-dir]").dataset.table || "items";
+      await Promise.all(after.map((x, i) => db.from(table).update({ sort_order: i }).eq("id", idOf(x))));
+      toast("Urutan disimpan");
+      await render();
+    });
+  };
+  addEventListener("pointermove", onMove); addEventListener("pointerup", onEnd); addEventListener("pointercancel", onEnd);
+});

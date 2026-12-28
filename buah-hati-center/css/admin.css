@@ -186,3 +186,8 @@ body.login-body{background:#FBF5E6}.login-card{border-top:5px solid #FAA67E}
 /* scroll halus saat lompat ke bagian tertentu */
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html.lenis{scroll-behavior:auto}
+/* pegangan seret */
+.row-card .grip,.row-item .grip{width:auto;height:34px;padding:0 10px;gap:6px;border-radius:12px;grid-auto-flow:column;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.row-card .grip::before,.row-item .grip::before{content:"⠿";font-size:15px;opacity:.55}
+.dragging{position:relative;z-index:5;border-color:var(--accent)!important;box-shadow:0 14px 30px -10px rgba(35,68,76,.4);opacity:.92}
+.dragging .grip{cursor:grabbing}
