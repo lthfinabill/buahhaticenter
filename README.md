@@ -8,10 +8,10 @@ Live: <https://buah-hati-center.vercel.app>
 
 | Page | Path | What's on it |
 | --- | --- | --- |
-| Home | `/` | Hero, service picker, sideways-scrolling services, stacked "how we help" cards, why choose us, parent guide, call to action |
+| Home | `/` | Hero, service picker, sideways-scrolling services, stacked "how we help" cards, why choose us, parent articles, call to action |
 | About | `/about` | Clinic profile, vision and mission, approach, therapist profiles |
 | Services | `/services` | Pediatric physiotherapy services, each with goals and who it is for |
-| Parent Guide | `/parent-guide` | Article list with categories and search |
+| Panduan Orangtua | `/parent-guide` | Article list with categories and search |
 | Article | `/parent-guide/<slug>` | Article with author name and date |
 | Contact | `/contact` | WhatsApp, address, opening hours, map, booking form |
 | Admin | `/admin` | Dashboard, login required |
