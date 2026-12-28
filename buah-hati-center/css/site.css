@@ -743,3 +743,7 @@ main .reveal.reveal:not(.in){translate:0 24px}
 /* scroll halus saat lompat ke bagian tertentu */
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html.lenis{scroll-behavior:auto}
+/* ikon media sosial di footer: kontras dengan lingkaran krem */
+.footer .socials a{background:var(--cream);color:#23444C}
+.footer .socials a svg{color:inherit}
+.footer .socials a:hover,.footer .socials a:focus-visible{background:#FDDA7B;color:#23444C}
