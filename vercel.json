@@ -8,23 +8,23 @@
  "rewrites": [
   {
    "source": "/(en|ace)",
-   "destination": "/index.html"
+   "destination": "/"
   },
   {
    "source": "/(en|ace)/about",
-   "destination": "/about.html"
+   "destination": "/about"
   },
   {
    "source": "/(en|ace)/services",
-   "destination": "/services.html"
+   "destination": "/services"
   },
   {
    "source": "/(en|ace)/parent-guide",
-   "destination": "/parent-guide.html"
+   "destination": "/parent-guide"
   },
   {
    "source": "/(en|ace)/contact",
-   "destination": "/contact.html"
+   "destination": "/contact"
   },
   {
    "source": "/(en|ace)/parent-guide/:slug",
