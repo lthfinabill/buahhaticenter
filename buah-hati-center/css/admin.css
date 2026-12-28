@@ -183,3 +183,6 @@ body.login-body{background:#FBF5E6}.login-card{border-top:5px solid #FAA67E}
 }
 /* iPhone memperbesar layar otomatis bila huruf kolom di bawah 16px */
 @supports (-webkit-touch-callout:none){@media (max-width:600px){input,select,textarea,.mono,.title-input{font-size:16px}}}
+/* scroll halus saat lompat ke bagian tertentu */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html.lenis{scroll-behavior:auto}

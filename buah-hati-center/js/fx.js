@@ -11,6 +11,7 @@ export async function initFx() {
     window.ScrollTrigger?.refresh();
   });
   textFx();
+  smoothWheel();
   // GSAP hanya diunduh di halaman yang punya geser menyamping
   if (!document.querySelector(".hscroll") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
@@ -71,4 +72,17 @@ function textFx() {
   texts.forEach((el) => el.classList.add("fx-up"));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("fx-on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
   [...heads.map((h) => h.firstChild), ...texts].forEach((el) => io.observe(el));
+}
+
+// Scroll halus untuk roda mouse (komputer). HP memakai scroll bawaan yang sudah halus dan ringan.
+function smoothWheel() {
+  if (!matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const e = document.createElement("script");
+  e.src = "/assets/vendor/lenis.min.js";
+  e.onload = () => {
+    const lenis = new window.Lenis({ lerp: 0.12, anchors: true, prevent: (n) => !!n.closest("dialog, textarea, select, .nav-links") });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  };
+  document.head.appendChild(e);
 }

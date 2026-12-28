@@ -740,3 +740,6 @@ main .reveal.reveal:not(.in){translate:0 24px}
 .form-card input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 /* menu desktop tidak terpotong dua baris saat teksnya panjang (mis. bahasa Aceh) */
 @media (min-width:1021px){.nav-links a{white-space:nowrap;padding-inline:.6rem;font-size:.9rem}.nav .brand-text b,.nav .brand-text small{white-space:nowrap}.nav{gap:10px}}
+/* scroll halus saat lompat ke bagian tertentu */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html.lenis{scroll-behavior:auto}
