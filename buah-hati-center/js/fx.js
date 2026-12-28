@@ -65,7 +65,7 @@ function progressBar() {
 // ---------- efek teks: garis stabilo di bawah judul, teks isi naik halus (tanpa library, teks tidak pernah disembunyikan)
 function textFx() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const heads = $$("main h2").filter((el) => !el.children.length && !el.closest(".hscroll, .story, .form-card, .art-card, .cta, dialog"));
+  const heads = $$("main h2").filter((el) => !el.children.length && !el.closest(".hscroll, .story, .form-card, .art-card, .cta, .nf, dialog"));
   heads.forEach((el) => { const m = document.createElement("span"); m.className = "fx-mark"; m.textContent = el.textContent.trim(); el.replaceChildren(m); });
   const texts = $$(".split-copy p, .why-intro p, .sec-head p, .page-hero .lead, .svc-row-body p, .cta p").filter((el) => !el.closest(".hscroll"));
   texts.forEach((el) => el.classList.add("fx-up"));

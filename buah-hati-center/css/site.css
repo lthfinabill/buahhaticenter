@@ -738,3 +738,5 @@ main .reveal.reveal:not(.in){translate:0 24px}
 .form-card label,.f-row>*{min-width:0}
 .form-card input[type="date"]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:3.2rem;text-align:left}
 .form-card input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
+/* menu desktop tidak terpotong dua baris saat teksnya panjang (mis. bahasa Aceh) */
+@media (min-width:1021px){.nav-links a{white-space:nowrap;padding-inline:.6rem;font-size:.9rem}.nav .brand-text b,.nav .brand-text small{white-space:nowrap}.nav{gap:10px}}

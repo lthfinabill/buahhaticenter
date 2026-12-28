@@ -162,7 +162,7 @@ ${creds.length ? html`<section class="section tight"><div class="wrap panel pane
     return ["guide", html`
 <article class="article">${!live ? html`<div class="preview-note">${t("preview_note")}</div>` : ""}
 <header class="art-head"><div class="wrap narrow"><a class="back" href="${L("/parent-guide")}">${icon("arrow-left")}${t("back_guide")}</a>
-  <div class="art-meta">${a.categories ? html`<a class="chip" href="${L("/parent-guide")}?kategori=${a.categories.slug}">${tx(a.categories, "name")}</a>` : ""}<time datetime="${a.published_at}">${t("published")} ${fmtDate(a.published_at)}</time><span>· ${readMinutes(tx(a, "body"))} ${t("min_read")}</span><span>· ${lang === "en" ? "By" : "Oleh"} ${a.author || "Tim " + S.site_name}</span></div>
+  <div class="art-meta">${a.categories ? html`<a class="chip" href="${L("/parent-guide")}?kategori=${a.categories.slug}">${tx(a.categories, "name")}</a>` : ""}<time datetime="${a.published_at}">${t("published")} ${fmtDate(a.published_at)}</time><span>· ${readMinutes(tx(a, "body"))} ${t("min_read")}</span><span>· ${lang === "en" ? "By" : lang === "ace" ? "Lé" : "Oleh"} ${a.author || "Tim " + S.site_name}</span></div>
   <h1>${tx(a, "title")}</h1><p class="lead">${tx(a, "summary")}</p></div></header>
 <div class="wrap narrow"><figure class="art-cover"><img src="${mu(a.image)}" alt="" width="640" height="520" fetchpriority="high"></figure>
   <div class="prose">${raw(md(tx(a, "body")))}</div><p class="disclaimer">${c("pg_disclaimer")}</p>
@@ -205,10 +205,10 @@ ${related.length ? html`<section class="section tight"><div class="wrap"><h2 cla
     setMeta({ title: t("nf_title"), noindex: true });
     const en = lang === "en";
     return ["", html`<section class="nf"><div class="wrap nf-grid">
-  <div><p class="nf-code">404</p><h1>${en ? "Peekaboo! This page is hiding" : "Cilukba! Halamannya sedang sembunyi"}</h1>
-  <p class="lead">${en ? "The link may be wrong or the page has moved. Play a little, or go straight to where you need." : "Mungkin tautannya keliru atau halamannya sudah pindah. Main sebentar, atau langsung ke halaman yang Bunda dan Ayah cari."}</p>
+  <div><p class="nf-code">404</p><h1>${lang === "ace" ? "Cilukba! Ôn nyoe teungoh meusom" : en ? "Peekaboo! This page is hiding" : "Cilukba! Halamannya sedang sembunyi"}</h1>
+  <p class="lead">${lang === "ace" ? "Kadang tautan jih salah atawa ôn jih ka pinah. Meu-én siat, atawa laju u ôn nyang Ma ngön Ayah mita." : en ? "The link may be wrong or the page has moved. Play a little, or go straight to where you need." : "Mungkin tautannya keliru atau halamannya sudah pindah. Main sebentar, atau langsung ke halaman yang Bunda dan Ayah cari."}</p>
   <div class="nf-links"><a class="btn btn-dark" href="${L("/")}">${t("go_home")}</a><a class="btn btn-ghost" href="${L("/services")}">${t("nav_services")}</a><a class="btn btn-ghost" href="${L("/contact")}">${t("nav_contact")}</a></div></div>
-  <div class="nf-play"><h2>${en ? "Help put the heart back together" : "Bantu susun hatinya lagi"}</h2><div class="nf-board"></div><p class="nf-status" role="status">${en ? "Drag or tap each piece." : "Geser atau ketuk tiap potongan."}</p></div>
+  <div class="nf-play"><h2>${lang === "ace" ? "Bantu susôn lom haté nyan" : en ? "Help put the heart back together" : "Bantu susun hatinya lagi"}</h2><div class="nf-board"></div><p class="nf-status" role="status">${lang === "ace" ? "Gisa atawa teugon tiep keuneukoh." : en ? "Drag or tap each piece." : "Geser atau ketuk tiap potongan."}</p></div>
 </div></section>`];
   },
 };
@@ -290,7 +290,7 @@ async function submitBooking(e) {
     const [nav, main] = await (pages[page] || pages.notfound)();
     shell(nav, main);
     behaviours();
-    initPuzzle(lang === "en");
+    initPuzzle(lang);
     initFx();
   } catch (e) {
     console.error(e);
