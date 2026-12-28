@@ -733,3 +733,8 @@ main .reveal.reveal:not(.in){translate:0 24px}
 .fx-mark.fx-on{background-size:100% .32em}
 .fx-up{translate:0 18px;transition:translate .6s cubic-bezier(.2,.7,.2,1)}
 .fx-up.fx-on{translate:0 0}
+
+/* kotak tanggal di iPhone jangan melebihi form */
+.form-card label,.f-row>*{min-width:0}
+.form-card input[type="date"]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:3.2rem;text-align:left}
+.form-card input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}

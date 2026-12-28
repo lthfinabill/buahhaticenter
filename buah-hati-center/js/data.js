@@ -395,7 +395,7 @@ export default {
   },
   {
    "key": "guide_eyebrow",
-   "value": "Parent Guide",
+   "value": "Panduan Orangtua",
    "tr": {
     "en": "Parent Guide",
     "ace": "Panduan Ureuëng Tuha"
@@ -659,7 +659,7 @@ export default {
   },
   {
    "key": "pg_eyebrow",
-   "value": "Parent Guide",
+   "value": "Panduan Orangtua",
    "tr": {
     "en": "Parent Guide",
     "ace": "Panduan Ureuëng Tuha"
