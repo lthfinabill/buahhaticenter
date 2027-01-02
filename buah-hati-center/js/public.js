@@ -158,7 +158,7 @@ ${creds.length ? html`<section class="section tight"><div class="wrap panel pane
     const pub = arts.filter((x) => x.status === "published"), j = pub.findIndex((x) => x.id === a.id);
     const next_a = j > 0 ? pub[j - 1] : null, prev_a = j >= 0 && j < pub.length - 1 ? pub[j + 1] : null;   // diurutkan terbaru -> terlama
     const related = pub.filter((x) => x.id !== a.id && a.category_id && x.category_id === a.category_id).slice(0, 3);
-    setMeta({ title: a.seo_title || tx(a, "title"), desc: a.seo_description || tx(a, "summary"), image: mu(a.image), noindex: !live || !!a.noindex, author: a.author || "Tim " + S.site_name });
+    setMeta({ exact: !!a.seo_title, title: a.seo_title || tx(a, "title"), desc: a.seo_description || tx(a, "summary"), image: mu(a.image), noindex: !live || !!a.noindex, author: a.author || "Tim " + S.site_name });
     return ["guide", html`
 <article class="article">${!live ? html`<div class="preview-note">${t("preview_note")}</div>` : ""}
 <header class="art-head"><div class="wrap narrow"><a class="back" href="${L("/parent-guide")}">${icon("arrow-left")}${t("back_guide")}</a>

@@ -22,7 +22,7 @@ export default async function handler(req, res) {
     const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description: desc, image: img, datePublished: a.published_at, author: { "@type": "Person", name: a.author || "Tim Buah Hati Center" }, mainEntityOfPage: url }).replace(/</g, "\\u003c");
     const meta = `<meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(img)}"><meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${esc(url)}"><meta name="author" content="${esc(a.author || "Tim Buah Hati Center")}">${a.noindex ? '<meta name="robots" content="noindex">' : ""}<script type="application/ld+json" data-article>${ld}</script>`;
     html = html
-      .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)} — Buah Hati Center</title>`)
+      .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}${!lang && a.seo_title ? "" : " — Buah Hati Center"}</title>`)
       .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}">`)
       .replace("</head>", () => meta + "</head>")
       .replace(/<noscript>[\s\S]*?<\/noscript>/, () => `<noscript><article><h1>${esc(title)}</h1><p>${esc(tr.body || a.body).replace(/\n+/g, "</p><p>")}</p></article></noscript>`);

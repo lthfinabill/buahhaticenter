@@ -111,12 +111,13 @@ function setTag(sel, make, attrs) {
   if (!el) { el = document.createElement(make); document.head.appendChild(el); }
   Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
 }
-export function setMeta({ title, desc, image, noindex, author }) {
+export function setMeta({ title, desc, image, noindex, author, exact }) {
   const pg = document.documentElement.dataset.page;
+  exact = exact || !!S[`seo_${pg}_title`];   // judul dari menu SEO dipakai apa adanya, tanpa tambahan nama situs
   title = S[`seo_${pg}_title`] || title; desc = S[`seo_${pg}_desc`] || desc;
   if (!author && S.og_image) image = mu(S.og_image);
   noindex = noindex || !!S.seo_noindex;
-  const full = title ? `${title} · ${S.site_name}` : `${S.site_name} — ${S.site_tagline}`;
+  const full = title ? (exact ? title : `${title} · ${S.site_name}`) : `${S.site_name} — ${S.site_tagline}`;
   document.title = full;
   const d = String(desc || S.meta_description || "").slice(0, 160), base = siteBase();
   const url = base + (location.pathname === "/" ? "/" : location.pathname);
