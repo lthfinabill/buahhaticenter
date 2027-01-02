@@ -2,22 +2,9 @@
 
 Website for **Buah Hati Center**, a pediatric physiotherapy clinic in Jeulingke, Banda Aceh. Public site in Indonesian, English, and Acehnese, with a private admin panel.
 
-Live: <https://buah-hati-center.vercel.app>
+**Live site:** <https://buah-hati-center.vercel.app>
 
-## Pages
-
-| Page | Path | What's on it |
-| --- | --- | --- |
-| Home | `/` | Hero, service picker, sideways-scrolling services, stacked "how we help" cards, why choose us, parent articles, call to action |
-| About | `/about` | Clinic profile, vision and mission, approach, therapist profiles |
-| Services | `/services` | Pediatric physiotherapy services, each with goals and who it is for |
-| Panduan Orangtua | `/parent-guide` | Article list with categories and search |
-| Article | `/parent-guide/<slug>` | Article with author name and date |
-| Contact | `/contact` | WhatsApp, address, opening hours, map, booking form |
-| Admin | `/admin` | Dashboard, login required |
-| 404 | unknown paths | Not-found page |
-
-Language is chosen by URL prefix: `/` Indonesian, `/en` English, `/ace` Acehnese. Untranslated fields fall back to Indonesian.
+> **License:** proprietary, all rights reserved. See [LICENSE.md](LICENSE.md).
 
 ## Features
 
@@ -44,7 +31,20 @@ Language is chosen by URL prefix: `/` Indonesian, `/en` English, `/ace` Acehnese
 
 HTML, CSS, and vanilla JavaScript (no build step), [Supabase](https://supabase.com) for database, login, and images, and [Vercel](https://vercel.com) for hosting and two serverless functions.
 
-## Structure
+## Getting started
+
+1. In the Supabase SQL Editor, run `supabase/setup.sql`, then `data-contoh.sql`, then `terjemahan.sql`. All are safe to run again.
+2. In **Authentication → Users**, create each admin account with **Auto Confirm User** checked. Then turn off new user sign-ups.
+3. Put the project URL and **publishable** key in `buah-hati-center/js/config.js`. Never use the secret or `service_role` key.
+4. Import the repository in Vercel.
+
+**Add another admin:** create the user in Supabase, then run:
+
+```sql
+insert into admins (email) values ('name@example.com') on conflict do nothing;
+```
+
+## Project structure
 
 ```
 ├── buah-hati-center/          # the website
@@ -68,18 +68,20 @@ HTML, CSS, and vanilla JavaScript (no build step), [Supabase](https://supabase.c
     └── terjemahan.sql         # draft Acehnese article translations
 ```
 
-## Setup
+## Pages
 
-1. In the Supabase SQL Editor, run `supabase/setup.sql`, then `data-contoh.sql`, then `terjemahan.sql`. All are safe to run again.
-2. In **Authentication → Users**, create each admin account with **Auto Confirm User** checked. Then turn off new user sign-ups.
-3. Put the project URL and **publishable** key in `buah-hati-center/js/config.js`. Never use the secret or `service_role` key.
-4. Import the repository in Vercel.
+| Page | Path | What's on it |
+| --- | --- | --- |
+| Home | `/` | Hero, service picker, sideways-scrolling services, stacked "how we help" cards, why choose us, parent articles, call to action |
+| About | `/about` | Clinic profile, vision and mission, approach, therapist profiles |
+| Services | `/services` | Pediatric physiotherapy services, each with goals and who it is for |
+| Panduan Orangtua | `/parent-guide` | Article list with categories and search |
+| Article | `/parent-guide/<slug>` | Article with author name and date |
+| Contact | `/contact` | WhatsApp, address, opening hours, map, booking form |
+| Admin | `/admin` | Dashboard, login required |
+| 404 | unknown paths | Not-found page |
 
-**Add another admin:** create the user in Supabase, then run:
-
-```sql
-insert into admins (email) values ('name@example.com') on conflict do nothing;
-```
+Language is chosen by URL prefix: `/` Indonesian, `/en` English, `/ace` Acehnese. Untranslated fields fall back to Indonesian.
 
 ## Good to know
 
