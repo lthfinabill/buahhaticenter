@@ -91,9 +91,12 @@ Language is chosen by URL prefix: `/` Indonesian, `/en` English, `/ace` Acehnese
 
 ## License
 
-Copyright © 2026 Buah Hati Center. **All rights reserved.** See [LICENSE.md](LICENSE.md).
+Copyright © 2026 Luthfi Nabil Ramadhan. **All rights reserved.**
+This is not an open-source project. See [LICENSE.md](LICENSE.md).
 
 ## Contact
 
-- WhatsApp / phone: 0852-6181-6409, 0821-8753-1270
-- Address: Gg. Rahmani, No. 9A, Jeulingke, Banda Aceh
+- Email: luthfinabilramadhan@gmail.com
+- Behance: [lthfinabill](https://www.behance.net/lthfinabill)
+- LinkedIn: [luthfinabilramadhan](https://www.linkedin.com/in/luthfinabilramadhan/)
+- Instagram: [@lthfinabill](https://www.instagram.com/lthfinabill/)
